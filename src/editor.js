@@ -8,7 +8,7 @@ import "./editor.scss";
 
 // Icons
 import icons from "./Const/icons";
-const icon = icons.timeline;
+const icon = icons.panorama;
 // Settings data
 import Settings from "./settings";
 
@@ -51,8 +51,6 @@ registerBlockType(name, {
       videoLoop,
       alignment,
     } = attributes;
-
-    console.log(panoImage);
 
     useEffect(() => {
       clientId && setAttributes({ cId: clientId });
