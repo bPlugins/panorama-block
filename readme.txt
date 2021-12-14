@@ -1,5 +1,5 @@
 === Panorama - Gutenberg Block Directory Block ===
-Contributors: abuhayat, charlescormier
+Contributors: abuhayat, srabonr
 Donate link: https://gum.co/wpdonate/
 Tags: panorama, panoramic, 360 degree, block, Gutenberg block
 Requires at least: 5.0+

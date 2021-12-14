@@ -7,8 +7,6 @@ Object.values(panoContainer).map((pano) => {
     panoType,
     panoImage,
     panoVideo,
-    width,
-    height,
     autoRotate,
     rotateSpeed,
     hideControl,

@@ -1,5 +1,4 @@
 import { __ } from "@wordpress/i18n";
-import { useContext } from "@wordpress/element";
 import {
   InspectorControls,
   MediaUpload,
@@ -11,8 +10,6 @@ import {
   __experimentalUnitControl as UnitControl,
   SelectControl,
   PanelRow,
-  TextControl,
-  Dashicon,
   RangeControl,
   ToggleControl,
   Button,
@@ -21,8 +18,6 @@ import {
 
 // Components
 import Title from "../../Components/Title";
-import BColor from "../../Components/BColor";
-import BtnGroup from "../../Components/BtnGroup";
 import options from "./Const/options";
 const { fontWeights, pxUnit, perUnit, emUnit, remUnit, generalStyleTabs } =
   options;

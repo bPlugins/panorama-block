@@ -34,15 +34,15 @@ class BPGBBlockDirectory{
     }
 
     function enqueueBlockAssets(){ 
-        wp_enqueue_script( 'btgb-three-script', BPGB_PLUGIN_DIR . 'assets/js/three.min.js', [], BPGB_VERSION, true ); 
-        wp_enqueue_script( 'btgb-pano-script', BPGB_PLUGIN_DIR . 'assets/js/panorama.min.js', ['btgb-three-script'], BPGB_VERSION, true ); 
-        wp_enqueue_style( 'btgb-pano-css', BPGB_PLUGIN_DIR . 'assets/css/style.css', [], BPGB_VERSION); 
+        wp_enqueue_script( 'bbgb-three-script', BPGB_PLUGIN_DIR . 'assets/js/three.min.js', [], BPGB_VERSION, true ); 
+        wp_enqueue_script( 'bbgb-pano-script', BPGB_PLUGIN_DIR . 'assets/js/panorama.min.js', ['bbgb-three-script'], BPGB_VERSION, true ); 
+        wp_enqueue_style( 'bbgb-pano-css', BPGB_PLUGIN_DIR . 'assets/css/style.css', [], BPGB_VERSION); 
     }
 
     function register() {
-        wp_register_script( 'bpgb_editor_script', plugins_url( 'dist/editor.js', __FILE__ ), [ 'wp-blob', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-element', 'wp-html-entities', 'wp-i18n', 'wp-rich-text', 'btgb-pano-script' ], BPGB_VERSION, false ); // Backend Script
+        wp_register_script( 'bpgb_editor_script', plugins_url( 'dist/editor.js', __FILE__ ), [ 'wp-blob', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-element', 'wp-html-entities', 'wp-i18n', 'wp-rich-text', 'bbgb-pano-script' ], BPGB_VERSION, false ); // Backend Script
         wp_register_style( 'bpgb_editor_style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'wp-edit-blocks' ], BPGB_VERSION ); // Backend Style
-        wp_register_script( 'bpgb_script', plugins_url( 'dist/script.js', __FILE__ ), [ 'jquery', 'btgb-pano-script' ], BPGB_VERSION, true ); // Frontend Script
+        wp_register_script( 'bpgb_script', plugins_url( 'dist/script.js', __FILE__ ), [ 'jquery', 'bbgb-pano-script' ], BPGB_VERSION, true ); // Frontend Script
         wp_register_style( 'bpgb_style', plugins_url( 'dist/style.css', __FILE__ ), [ 'wp-editor' ], BPGB_VERSION ); // Both Style
 
         register_block_type( 'bpgb/panorama', [
