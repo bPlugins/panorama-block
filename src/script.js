@@ -3,8 +3,6 @@ import "./style.scss";
 const panoContainer = document.querySelectorAll(".wp-block-bpgb-panorama");
 Object.values(panoContainer).map((pano) => {
   const panoEl = document.getElementById(pano.id);
-  const attributes = JSON.parse(panoEl.dataset.panorama);
-
   const {
     panoType,
     panoImage,
@@ -17,19 +15,21 @@ Object.values(panoContainer).map((pano) => {
     autoPlay,
     videoMute,
     videoLoop,
-  } = attributes;
+  } = JSON.parse(panoEl.dataset.panorama);
+
+  const panoContainer = document.querySelector(`#${pano.id} .bpgb_panorama`);
 
   //Video options
   if (panoType === "video") {
-    const videoeSource = panoVideo?.id ? panoVideo.url : "";
-    const panoramaVideo = new PANOLENS.VideoPanorama(videoeSource, {
+    const videoSource = panoVideo?.id ? panoVideo.url : "";
+    const panoramaVideo = new PANOLENS.VideoPanorama(videoSource, {
       autoplay: autoPlay,
       loop: videoLoop,
       muted: videoMute,
     });
 
     const panoramaViewer = new PANOLENS.Viewer({
-      container: panoEl,
+      container: panoContainer,
       controlBar: hideControl,
     });
     panoramaViewer.add(panoramaVideo);
@@ -37,8 +37,8 @@ Object.values(panoContainer).map((pano) => {
     const imageSource = panoImage?.id ? panoImage.url : [];
     const panorama = new PANOLENS.ImagePanorama(imageSource);
     const viewer = new PANOLENS.Viewer({
-      container: panoEl,
-      autoRotate: autoRotate,
+      container: panoContainer,
+      autoRotate,
       autoRotateSpeed: rotateSpeed,
       controlBar: hideControl,
     });

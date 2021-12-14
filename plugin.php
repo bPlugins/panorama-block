@@ -59,6 +59,7 @@ class BPGBBlockDirectory{
     function render( $attributes ){
         extract( $attributes );
         $align = $align ?? '';
+        $alignment = $alignment ?? 'center';
         $cId = $cId ?? '';
         $panoType = $panoType ?? 'image';
         $panoImage = $panoImage ?? [ 'id' => null, 'url' => '', 'alt' => '', 'title' => '' ];
@@ -69,16 +70,15 @@ class BPGBBlockDirectory{
         $rotateSpeed = $rotateSpeed ?? 2;
         $hideControl = $hideControl ?? true;
 
-        echo '<pre>';
-        print_r( $attributes );
-        echo '</pre>';
-
-        $jsonData = wp_json_encode( [ 'panoType' => $panoType, 'panoImage' => $panoImage , 'panoVideo' =>$panoVideo, 'width' =>$width, 'height' =>$height, 'autoRotate' =>$autoRotate,'rotateSpeed' =>$rotateSpeed,'hideControl' =>$hideControl ] );
+        $jsonData = wp_json_encode( [ 'panoType' => $panoType, 'panoImage' => $panoImage , 'panoVideo' =>$panoVideo, 'width' =>$width, 'height' =>$height, 'autoRotate' => $autoRotate, 'rotateSpeed' => $rotateSpeed, 'hideControl' => $hideControl ] );
 
         ob_start(); ?>
         <div class='wp-block-bpgb-panorama <?php echo 'align' . esc_attr( $align ); ?>' id="bpgb_panorama-<?php echo esc_attr($cId); ?>" data-panorama="<?php echo esc_attr($jsonData); ?>">
         <style>
             <?php echo '#bpgb_panorama-'.esc_attr( $cId ); ?> {
+                text-align: <?php echo esc_attr( $alignment ); ?>;
+            }
+            <?php echo '#bpgb_panorama-'.esc_attr( $cId ); ?> .bpgb_panorama {
                 width: <?php echo esc_attr( $width ); ?>;
                 height: <?php echo esc_attr( $height); ?>;
             }

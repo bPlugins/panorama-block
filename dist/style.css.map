@@ -1,1 +1,0 @@
-{"version":3,"file":"style.css","mappings":";;;AAAA;AAEA;AACA","sources":["webpack://panorama-block/./src/style.scss"],"sourcesContent":[".wp-block-bpgb-panorama {\r\n  .bpgb_panorama {\r\n    display: inline-block;\r\n    max-width: 100%;\r\n  }\r\n}\r\n"],"names":[],"sourceRoot":""}
