@@ -13,7 +13,6 @@ import {
   RangeControl,
   ToggleControl,
   Button,
-  TabPanel,
 } from "@wordpress/components";
 
 // Components
@@ -39,6 +38,8 @@ const Settings = ({ attributes, setAttributes }) => {
     videoLoop,
     alignment,
   } = attributes;
+
+  console.log(panoType);
 
   const onImageSelect = ({ id, url, alt, title }) =>
     setAttributes({ panoImage: { id, url, alt, title } });
@@ -71,7 +72,7 @@ const Settings = ({ attributes, setAttributes }) => {
           <div className="editImageHolder">
             <div className="mediaControl">
               <MediaUpload
-                allowedTypes={[panoType]}
+                allowedTypes={["image", "video"]}
                 value={"video" === panoType ? panoVideo?.id : panoImage?.id}
                 onSelect={"video" === panoType ? onVideoSelect : onImageSelect}
                 render={({ open }) =>
