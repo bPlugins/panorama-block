@@ -18,10 +18,9 @@ import {
 // Components
 import Title from "../../Components/Title";
 import options from "./Const/options";
-const { fontWeights, pxUnit, perUnit, emUnit, remUnit, generalStyleTabs } =
-  options;
+const { pxUnit, perUnit } = options;
 
-import icons from "./Const/icons";
+//import icons from "./Const/icons";
 
 const Settings = ({ attributes, setAttributes }) => {
   const {
@@ -38,8 +37,6 @@ const Settings = ({ attributes, setAttributes }) => {
     videoLoop,
     alignment,
   } = attributes;
-
-  console.log(panoType);
 
   const onImageSelect = ({ id, url, alt, title }) =>
     setAttributes({ panoImage: { id, url, alt, title } });
