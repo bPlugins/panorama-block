@@ -1,6 +1,6 @@
 {
   "name": "panorama-block",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Show your story or memories on the web.",
   "main": "index.js",
   "scripts": {

@@ -4,7 +4,7 @@ Donate link: https://gum.co/wpdonate/
 Tags: panorama, panoramic, 360 degree, block, Gutenberg block
 Requires at least: 5.0+
 Tested up to: 5.8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -97,10 +97,20 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Screenshots ==
 
-1. All Block Directory
+== Screenshots ==
+
+1. Select From Editor
+2. Image Panorama Settings
+3. Video Panorama Settings
+4. Demo
+5. Output
+
 
 
 == Changelog ==
+= 1.0.1 =
+* Added Screenshots
+* Improve Performance.
 
 = 1.0.0 =
 * Initial Release
