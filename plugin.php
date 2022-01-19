@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Panorama - Gutenberg Block
  * Description: Show your story or Memories on the web.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: bPlugins LLC
  * Author URI: http://bplugins.com
  * License: GPLv3
