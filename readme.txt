@@ -1,22 +1,20 @@
-=== Panorama - Gutenberg Block Directory Block ===
+=== Panorama - Panorama, 360 Degree image viewer ===
 Contributors: abuhayat, srabonr
 Donate link: https://gum.co/wpdonate/
 Tags: panorama, panoramic, 360 degree, block, Gutenberg block
-Requires at least: 5.0+
-Tested up to: 5.8.2
-Stable tag: 1.0.1
+Requires at least: 5.8+
+Tested up to: 6.1.1
+Stable tag: 1.0.2
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Short Description
+
+Panorama is a Lightweight 360 Degree image viewer block for Gutenberg editor.
 
 == Description ==
 
-Large Description
-
-
-**[Demos](https://bblockswp.com/demo/block-directory/)**
+Panorama is a 360 Degree image viewer Gutenberg Block that lets you display your panoramic images/videos on your websites within a few clicks. This Gutenberg block supports a variety of panoramic files such as .png, .jpeg, .mp4 and so on. The plugin is very easy to use and anyone can use the plugin easily without any technical knowledge.
 
 
 = Features =
@@ -24,8 +22,8 @@ Large Description
 
 
 = How to use =
-- First install the Block Directory plugin
-- Add the Block Directory block from the block category called "Widgets" in Gutenberg editor.
+- First install the Panorama Block plugin
+- Add the Panorama Block from the block category called "Widgets" in Gutenberg editor.
 - You can change block settings from the right side settings sidebar.
 - Enjoy!
 
@@ -58,25 +56,25 @@ Large Description
 
 = From Gutenberg Editor: =
 1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **Block Directory**
-3. Click on the **Block Directory** to add the block
+2. Search For **Panorama Block**
+3. Click on the **Panorama Block** to add the block
 
 = Download & Upload: =
-1. Download the **Block Directory** plugin (*.zip file*)
+1. Download the **Panorama Block** plugin (*.zip file*)
 2. In your admin area, go to the Plugins menu and click on **Add New**
-3. Click on **Upload Plugin** and choose the **`block-directory.zip`** file and click on **Install Now**
+3. Click on **Upload Plugin** and choose the **`panorama-block.zip`** file and click on **Install Now**
 4. Activate the plugin and Enjoy!
 
 = Manually: =
-1. Download and upload the **Block Directory** plugin to the **`/wp-content/plugins/`** directory
+1. Download and upload the **Panorama Block** plugin to the **`/wp-content/plugins/`** directory
 2. Activate the plugin through the Plugins menu in WordPress
 
 
 == Frequently Asked Questions ==
 
-= Is Block Directory free? =
+= Is Panorama Block free? =
 
-Yes, Block Directory is a free Gutenberg block plugin.
+Yes, Panorama Block is a free Gutenberg block plugin.
 
 = Does it work with any WordPress theme? =
 
@@ -92,10 +90,8 @@ You can use unlimited times as you want.
 
 = Where can I get support? =
 
-You can post your questions on the [support forum here](https://wordpress.org/support/plugin/block-directory/)
+You can post your questions on the [support forum here](https://wordpress.org/plugins/panorama-block)
 
-
-== Screenshots ==
 
 == Screenshots ==
 
@@ -106,8 +102,11 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 5. Output
 
 
-
 == Changelog ==
+
+= 1.0.2 =
+* Fix backend select
+
 = 1.0.1 =
 * Added Screenshots
 * Improve Performance.

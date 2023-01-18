@@ -1,7 +1,5 @@
-import { __ } from "@wordpress/i18n";
 import { registerBlockType } from "@wordpress/blocks";
-import { createContext, useState, useEffect } from "@wordpress/element";
-const $ = jQuery;
+import { useEffect } from "@wordpress/element";
 
 // Import Files
 import "./editor.scss";
@@ -36,7 +34,7 @@ registerBlockType(name, {
   example,
   // Build in Functions
   edit: (props) => {
-    const { className, attributes, setAttributes, clientId } = props;
+    const { className, attributes, setAttributes, clientId, isSelected } = props;
     const {
       panoType,
       panoImage,
@@ -82,7 +80,7 @@ registerBlockType(name, {
         const panorama = new PANOLENS.ImagePanorama(imageSource);
         const viewer = new PANOLENS.Viewer({
           container: panoContainer,
-          autoRotate: autoRotate,
+          autoRotate,
           autoRotateSpeed: rotateSpeed,
           controlBar: hideControl,
         });
@@ -107,6 +105,10 @@ registerBlockType(name, {
         <Settings attributes={attributes} setAttributes={setAttributes} />
 
         <div className={className} id={`bpgb_panorama-${clientId}`}>
+{!isSelected && <div className='panoramaEditorAbsolute'>
+
+  </div>}
+
           <style
             dangerouslySetInnerHTML={{
               __html: `

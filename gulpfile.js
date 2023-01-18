@@ -15,6 +15,6 @@ exports.bundle = () => (
         '!readme.md',
         '!webpack.config.js',
     ])
-        .pipe(zip('b-panorama-block.zip'))
+        .pipe(zip('panorama-block.zip'))
         .pipe(gulp.dest('bundled'))
 );
