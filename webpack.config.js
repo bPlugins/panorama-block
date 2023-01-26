@@ -18,27 +18,33 @@ module.exports = (env, argv) => {
 		},
 		output: {
 			filename: '[name].js',
-			path: path.resolve(__dirname, 'dist'),
+			path: path.resolve(__dirname, 'dist')
 		}, // Output
 
 		optimization: {
 			minimizer: [
 				new TerserPlugin({
-					extractComments: false,
+					extractComments: false
 				}), // Minifying JS
 				new CssMinimizerPlugin(), // Minifying css
-			],
+			]
 		}, // Optimization
 
 		plugins: [
-			new CleanWebpackPlugin(), // Re generate 'dist' folder
+			new CleanWebpackPlugin({
+				cleanOnceBeforeBuildPatterns: [
+					'**/*',
+					'!editor.asset.php',
+					'!script.asset.php',
+				]
+			}), // Re generate 'dist' folder
 			new MiniCssExtractPlugin({
 				chunkFilename: '[id].css',
 				filename: (chunkData) => {
 					return chunkData.chunk.name === 'script' ? 'style.css' : '[name].css';
-				},
+				}
 			}), // Separate file for css
-			new ESLintPlugin(),
+			new ESLintPlugin()
 		], // Plugins
 
 		devtool: isDev() ? 'cheap-module-source-map' : 'source-map', // Source map
@@ -53,17 +59,14 @@ module.exports = (env, argv) => {
 						options: {
 							presets: [
 								'@babel/preset-env',
-								[
-									'@babel/preset-react',
-									{
-										// 'pragma': 'wp.element.createElement',
-										// 'pragmaFrag': 'wp.element.Fragment',
-										development: isDev()
-									},
-								],
-							],
-						}, // Options
-					}, // Use
+								['@babel/preset-react', {
+									// 'pragma': 'wp.element.createElement',
+									// 'pragmaFrag': 'wp.element.Fragment',
+									'development': isDev()
+								}]
+							]
+						} // Options
+					} // Use
 				}, // JS rule
 
 				{
@@ -75,12 +78,14 @@ module.exports = (env, argv) => {
 							loader: 'postcss-loader',
 							options: {
 								postcssOptions: {
-									plugins: [autoprefixer()],
-								},
-							},
+									plugins: [
+										autoprefixer()
+									]
+								}
+							}
 						},
-						'sass-loader',
-					],
+						'sass-loader'
+					]
 				}, // CSS rule
 
 				{
@@ -89,8 +94,8 @@ module.exports = (env, argv) => {
 					options: {
 						name: '[path][name].[ext]',
 					},
-				}, // File rule
-			], // Rules
+				} // File rule
+			] // Rules
 		}, // Module
 
 		externals: {
@@ -106,7 +111,7 @@ module.exports = (env, argv) => {
 			'@wordpress/rich-text': ['wp', 'richText'],
 			'react': 'React',
 			'react-dom': 'ReactDOM'
-		}, // Externals
+		} // Externals
 	};
 	return config;
-};
+}

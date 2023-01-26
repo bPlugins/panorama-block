@@ -1,10 +1,10 @@
 === Panorama - Panorama, 360 Degree image viewer ===
-Contributors: abuhayat, srabonr
+Contributors: abuhayat, srabonr, charlescormier
 Donate link: https://gum.co/wpdonate/
 Tags: panorama, panoramic, 360 degree, block, Gutenberg block
 Requires at least: 5.8+
 Tested up to: 6.1.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -103,6 +103,9 @@ You can post your questions on the [support forum here](https://wordpress.org/pl
 
 
 == Changelog ==
+
+= 1.0.3 =
+* Not loading assets if block is not present
 
 = 1.0.2 =
 * Fix backend select
