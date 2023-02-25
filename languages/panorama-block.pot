@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Panorama - Gutenberg Block 1.0.3\n"
+"Project-Id-Version: Panorama - Gutenberg Block 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/panorama-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-01-26T11:05:26+00:00\n"
+"POT-Creation-Date: 2023-02-25T04:19:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: panorama-block\n"
@@ -28,6 +28,16 @@ msgstr ""
 
 #. Author URI of the plugin
 msgid "http://bplugins.com"
+msgstr ""
+
+#: dist/editor.js:1
+#: dist/editor.js:178
+msgid "Image"
+msgstr ""
+
+#: dist/editor.js:1
+#: dist/editor.js:179
+msgid "Video"
 msgstr ""
 
 #: dist/editor.js:1
@@ -56,13 +66,13 @@ msgid "Panorama Source:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:211
-msgid "Enter Video URL"
+#: dist/editor.js:210
+msgid "Enter Image URL"
 msgstr ""
 
 #: dist/editor.js:1
 #: dist/editor.js:212
-msgid "Enter Image URL"
+msgid "Enter Video URL"
 msgstr ""
 
 #: dist/editor.js:1
@@ -76,22 +86,22 @@ msgid "height:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:232
+#: dist/editor.js:231
 msgid "Auto Rotate Speed:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:245
+#: dist/editor.js:243
 msgid "Panorama in left"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:250
+#: dist/editor.js:244
 msgid "Panorama in center"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:255
+#: dist/editor.js:245
 msgid "Panorama in right"
 msgstr ""
 

@@ -11,6 +11,10 @@
 	],
 	"textdomain": "panorama-block",
 	"attributes": {
+		"className": {
+			"type": "string",
+			"default": ""
+		},
 		"align": {
 			"type": "string",
 			"default": ""

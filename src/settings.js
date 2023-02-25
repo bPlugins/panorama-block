@@ -18,59 +18,46 @@ const Settings = ({ attributes, setAttributes }) => {
 				<PanelRow>
 					<Title className=''>{__('Panorama Type:', 'panorama-block')}</Title>
 
-					<SelectControl value={panoType} onChange={(val) => setAttributes({ panoType: val })} options={panoTypes} />
+					<SelectControl value={panoType} onChange={val => setAttributes({ panoType: val })} options={panoTypes} />
 				</PanelRow>
 
 				<Title>{__('Panorama Source:', 'panorama-block')}</Title>
-				{'video' === panoType ?
-					<InlineDetailMediaUpload value={panoVideo} types={['video']} onChange={val => setAttributes({ panoVideo: val })} placeholder={__('Enter Video URL', 'panorama-block')} /> :
-					<InlineDetailMediaUpload value={panoImage} onChange={val => setAttributes({ panoImage: val })} placeholder={__('Enter Image URL', 'panorama-block')} />}
+				{'image' === panoType && <InlineDetailMediaUpload value={panoImage} types={['image']} onChange={val => setAttributes({ panoImage: val })} placeholder={__('Enter Image URL', 'panorama-block')} />}
 
-				<UnitControl className='mt20' label={__('Width:', 'panorama-block')} labelPosition='left' value={width} onChange={(val) => setAttributes({ width: val })} units={[pxUnit(), perUnit()]} />
+				{'video' === panoType && <InlineDetailMediaUpload value={panoVideo} types={['video']} onChange={val => setAttributes({ panoVideo: val })} placeholder={__('Enter Video URL', 'panorama-block')} />}
 
-				<UnitControl className='mt20' label={__('height:', 'panorama-block')} labelPosition='left' value={height} onChange={(val) => setAttributes({ height: val })} units={[pxUnit(), perUnit()]} />
+				<UnitControl className='mt20' label={__('Width:', 'panorama-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit()]} />
 
+				<UnitControl className='mt20' label={__('height:', 'panorama-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit()]} />
 
 				{'video' === panoType && <>
-					<ToggleControl className='mt20' label='Auto Play' checked={autoPlay} onChange={(val) => setAttributes({ autoPlay: val })} />
+					<ToggleControl className='mt20' label='Auto Play' checked={autoPlay} onChange={val => setAttributes({ autoPlay: val })} />
 
-					<ToggleControl className='mt10' label='Video Mute' checked={videoMute} onChange={(val) => setAttributes({ videoMute: val })} />
+					<ToggleControl className='mt10' label='Video Mute' checked={videoMute} onChange={val => setAttributes({ videoMute: val })} />
 
-					<ToggleControl className='mt10' label='Video Loop' checked={videoLoop} onChange={(val) => setAttributes({ videoLoop: val })} />
+					<ToggleControl className='mt10' label='Video Loop' checked={videoLoop} onChange={val => setAttributes({ videoLoop: val })} />
 				</>}
 
 
 				{'image' === panoType && <>
-					<ToggleControl className='mt20' label='Auto Rotate' checked={autoRotate} onChange={(val) => setAttributes({ autoRotate: val })} />
+					<ToggleControl className='mt20' label='Auto Rotate' checked={autoRotate} onChange={val => setAttributes({ autoRotate: val })} />
 
 					{autoRotate && <>
 						<Title>{__('Auto Rotate Speed:', 'panorama-block')}</Title>
 						<RangeControl value={rotateSpeed} onChange={val => setAttributes({ rotateSpeed: val })} min={-100} max={100} step={1} />
 					</>}
 
-					<ToggleControl className='mt20' label='Hide Control' checked={hideControl} onChange={(val) => setAttributes({ hideControl: val })} />
+					<ToggleControl className='mt20' label='Hide Control' checked={hideControl} onChange={val => setAttributes({ hideControl: val })} />
 				</>}
 			</PanelBody>
 		</InspectorControls>
 
 
 		<BlockControls>
-			<AlignmentToolbar value={alignment} onChange={(val) => setAttributes({ alignment: val })} describedBy={__('Panorama Alignment')} alignmentControls={[
-				{
-					title: __('Panorama in left', 'panorama-block'),
-					align: 'left',
-					icon: 'align-left',
-				},
-				{
-					title: __('Panorama in center', 'panorama-block'),
-					align: 'center',
-					icon: 'align-center',
-				},
-				{
-					title: __('Panorama in right', 'panorama-block'),
-					align: 'right',
-					icon: 'align-right',
-				}
+			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Panorama Alignment')} alignmentControls={[
+				{ title: __('Panorama in left', 'panorama-block'), align: 'left', icon: 'align-left' },
+				{ title: __('Panorama in center', 'panorama-block'), align: 'center', icon: 'align-center' },
+				{ title: __('Panorama in right', 'panorama-block'), align: 'right', icon: 'align-right' }
 			]}
 			/>
 		</BlockControls>

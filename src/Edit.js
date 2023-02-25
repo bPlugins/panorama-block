@@ -11,13 +11,11 @@ const Edit = (props) => {
 	}, [clientId]); // Set & Update clientId to cId
 
 	useEffect(() => {
-		const panoContainer = document.querySelector(
-			`#bpgb_panorama-${clientId} .bpgb_panorama`
-		);
-		panoContainer.innerHTML = "";
+		const panoContainer = document.querySelector(`#bpgbPanorama-${clientId} .bpgbPanorama`);
+		panoContainer.innerHTML = '';
 
 		//Video options
-		if (panoType === "video") {
+		if (panoType === 'video') {
 			const videoeSource = panoVideo?.id ? panoVideo.url : [];
 			const panoramaVideo = new PANOLENS.VideoPanorama(videoeSource, {
 				autoplay: autoPlay,
@@ -31,7 +29,7 @@ const Edit = (props) => {
 			});
 			panoramaViewer.add(panoramaVideo);
 		} else {
-			const imageSource = panoImage?.id ? panoImage.url : "";
+			const imageSource = panoImage?.id ? panoImage.url : '';
 
 			const panorama = new PANOLENS.ImagePanorama(imageSource);
 			const viewer = new PANOLENS.Viewer({
@@ -47,23 +45,21 @@ const Edit = (props) => {
 	return <>
 		<Settings attributes={attributes} setAttributes={setAttributes} />
 
-		<div className={className} id={`bpgb_panorama-${clientId}`}>
+		<div className={className} id={`bpgbPanorama-${clientId}`}>
 			{!isSelected && <div className='panoramaEditorAbsolute'></div>}
 
-			<style
-				dangerouslySetInnerHTML={{
-					__html: `
-						#bpgb_panorama-${clientId}{
-							text-align: ${alignment};
-						}
-						#bpgb_panorama-${clientId} .bpgb_panorama{
-							width: ${width};
-							height: ${height};
-						}`,
-				}}
-			/>
+			<style dangerouslySetInnerHTML={{
+				__html: `
+				#bpgbPanorama-${clientId}{
+					text-align: ${alignment};
+				}
+				#bpgbPanorama-${clientId} .bpgbPanorama{
+					width: ${width};
+					height: ${height};
+				}`
+			}} />
 
-			<div className="bpgb_panorama"></div>
+			<div className='bpgbPanorama'></div>
 		</div>
 	</>
 };
