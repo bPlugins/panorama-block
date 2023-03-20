@@ -1,6 +1,6 @@
 === Panorama - Panorama, 360 Degree image viewer ===
-Contributors: abuhayat, srabonr, charlescormier
-Donate link: https://gum.co/wpdonate/
+Contributors: abuhayat, charlescormier
+Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: panorama, panoramic, 360 degree, block, Gutenberg block
 Requires at least: 5.8+
 Tested up to: 6.1.1
