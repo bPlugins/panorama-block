@@ -2,8 +2,8 @@
 Contributors: abuhayat, charlescormier
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: panorama, panoramic, 360 degree, block, Gutenberg block
-Requires at least: 5.8+
-Tested up to: 6.1.1
+Requires at least: 6.2+
+Tested up to: 6.4.2
 Stable tag: 1.0.4
 Requires PHP: 7.1
 License: GPLv3 or later
@@ -22,16 +22,16 @@ Panorama is a 360 Degree image viewer Gutenberg Block that lets you display your
 
 
 = How to use =
-- First install the Panorama Block plugin
-- Add the Panorama Block from the block category called "Widgets" in Gutenberg editor.
-- You can change block settings from the right side settings sidebar.
+- First, install the Panorama Block plugin
+- Add the Panorama Block from the block category called "Widgets" in the Gutenberg editor.
+- You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
 * For installation help click on Installation Tab
 
 
 = Feedback =
-- Liked that plugin? Hate it? Want a new feature? [Send me some feedback](mailto:support@bplugins.com 'Send feedback')
+- Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 
 = ⭐ Check out the Parent Plugin of this plugin- =
@@ -74,7 +74,7 @@ Panorama is a 360 Degree image viewer Gutenberg Block that lets you display your
 
 = Is Panorama Block free? =
 
-Yes, Panorama Block is a free Gutenberg block plugin.
+Yes, Panorama Block is a free Gutenberg Block plugin.
 
 = Does it work with any WordPress theme? =
 
@@ -95,7 +95,7 @@ You can post your questions on the [support forum here](https://wordpress.org/pl
 
 == Screenshots ==
 
-1. Select From Editor
+1. Select From the Editor
 2. Image Panorama Settings
 3. Video Panorama Settings
 4. Demo

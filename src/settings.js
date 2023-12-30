@@ -5,7 +5,7 @@ import { PanelBody, __experimentalUnitControl as UnitControl, SelectControl, Pan
 // Settings Components
 import Title from '../../Components/Title';
 import { InlineDetailMediaUpload } from '../../Components/MediaControl';
-import { pxUnit, perUnit } from '../../Components/Helper/options';
+import { pxUnit, perUnit } from '../../Components/utils/options';
 
 import { panoTypes } from './utils/options';
 
@@ -14,7 +14,11 @@ const Settings = ({ attributes, setAttributes }) => {
 
 	return <>
 		<InspectorControls>
-			<PanelBody className='bPlPanelBody' title={__('Panorama Settings', 'panorama-block')}        >
+			<div className='bpgbInspectorInfo'>
+				Need more block like this? Checkout the bundle ➡ <a href='https://wordpress.org/plugins/b-blocks' target='_blank' rel='noopener noreferrer'>B Blocks</a>
+			</div>
+
+			<PanelBody className='bPlPanelBody' title={__('Panorama Settings', 'panorama-block')}>
 				<PanelRow>
 					<Title className=''>{__('Panorama Type:', 'panorama-block')}</Title>
 

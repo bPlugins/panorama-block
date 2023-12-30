@@ -32,44 +32,45 @@ class BPGBBlockDirectory{
 	}
 
 	function register() {
-		wp_register_script( 'bpgb-panorama-script', plugins_url( 'dist/script.js', __FILE__ ), [ 'panoramaJS' ], BPGB_VERSION, true ); // Frontend Script
-
 		wp_register_style( 'bpgb-panorama-style', plugins_url( 'dist/style.css', __FILE__ ), [ 'bbgbStyle' ], BPGB_VERSION ); // Style
-
 		wp_register_style( 'bpgb-panorama-editor-style', plugins_url( 'dist/editor.css', __FILE__ ), [ 'bpgb-panorama-style' ], BPGB_VERSION ); // Backend Style
 
 		register_block_type( __DIR__, [
-			'editor_style'  => 'bpgb-panorama-editor-style',
+			'editor_style' => 'bpgb-panorama-editor-style',
 			'render_callback' => [$this, 'render']
 		] ); // Register Block
 
-		wp_set_script_translations( 'bpgb-panorama-editor-script', 'panorama-block', plugin_dir_path( __FILE__ ) . 'languages' ); // Translate
+		wp_set_script_translations( 'bpgb-panorama-editor-script', 'panorama-block', plugin_dir_path( __FILE__ ) . 'languages' );
 	}
 
 	function render( $attributes ){
 		extract( $attributes );
 
-		// Enqueue assets where has block
-		wp_enqueue_script( 'bpgb-panorama-script' );
 		wp_enqueue_style( 'bpgb-panorama-style' );
+		wp_enqueue_script( 'bpgb-panorama-script', plugins_url( 'dist/script.js', __FILE__ ), [ 'panoramaJS' ], BPGB_VERSION, true );
+		wp_set_script_translations( 'bpgb-panorama-script', 'panorama-block', plugin_dir_path( __FILE__ ) . 'languages' );
 
-		$blockClassName = 'wp-block-bpgb-panorama ' . $className . ' align' . $align;
+		$blockClassName = "wp-block-bpgb-panorama $className align$align";
+
+		$styles = "
+			#bpgbPanorama-$cId {
+				text-align: $alignment;
+			}
+			#bpgbPanorama-$cId .bpgbPanorama {
+				width: $width;
+				height: $height;
+			}
+		";
 
 		ob_start(); ?>
 		<div class='<?php echo esc_attr( $blockClassName ); ?>' id='bpgbPanorama-<?php echo esc_attr($cId); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'>
-		<style>
-			<?php echo '#bpgbPanorama-'.esc_attr( $cId ); ?> {
-				text-align: <?php echo esc_attr( $alignment ); ?>;
-			}
-			<?php echo '#bpgbPanorama-'.esc_attr( $cId ); ?> .bpgbPanorama {
-				width: <?php echo esc_attr( $width ); ?>;
-				height: <?php echo esc_attr( $height); ?>;
-			}
-		</style>
+			<style>
+				<?php echo esc_html( $styles ); ?>
+			</style>
 
 			<div class='bpgbPanorama'></div>
 		</div>
-		<?php  return ob_get_clean();
+		<?php return ob_get_clean();
 	} // Render
 }
 new BPGBBlockDirectory;
