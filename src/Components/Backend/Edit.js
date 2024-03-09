@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
-import Settings from './Settings';
+import Settings from './Settings/Settings';
+import { config } from '../../utils/functions';
 
 const Edit = (props) => {
 	const { className, attributes, setAttributes, clientId, isSelected } = props;
@@ -11,35 +12,10 @@ const Edit = (props) => {
 	}, [clientId]); // Set & Update clientId to cId
 
 	useEffect(() => {
-		const panoContainer = document.querySelector(`#bpgbPanorama-${clientId} .bpgbPanorama`);
-		panoContainer.innerHTML = '';
+		const containerEl = document.querySelector(`#bpgbPanorama-${clientId} .bpgbPanorama`);
+		containerEl.innerHTML = '';
 
-		//Video options
-		if (panoType === 'video') {
-			const videoeSource = panoVideo?.id ? panoVideo.url : [];
-			const panoramaVideo = new PANOLENS.VideoPanorama(videoeSource, {
-				autoplay: autoPlay,
-				loop: videoLoop,
-				muted: videoMute,
-			});
-
-			const panoramaViewer = new PANOLENS.Viewer({
-				container: panoContainer,
-				controlBar: hideControl,
-			});
-			panoramaViewer.add(panoramaVideo);
-		} else {
-			const imageSource = panoImage?.id ? panoImage.url : '';
-
-			const panorama = new PANOLENS.ImagePanorama(imageSource);
-			const viewer = new PANOLENS.Viewer({
-				container: panoContainer,
-				autoRotate,
-				autoRotateSpeed: rotateSpeed,
-				controlBar: hideControl,
-			});
-			viewer.add(panorama);
-		}
+		config(attributes, containerEl);
 	}, [panoType, panoImage, panoVideo, width, height, autoRotate, rotateSpeed, hideControl, autoPlay, videoMute, videoLoop]);
 
 	return <>

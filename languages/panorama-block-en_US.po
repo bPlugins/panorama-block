@@ -1,21 +1,21 @@
-# Copyright (C) 2023 bPlugins LLC
+# Copyright (C) 2024 bPlugins LLC
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Panorama - Gutenberg Block 1.0.4\n"
+"Project-Id-Version: Panorama Block - Lightweight 360 Degree panorama viewer 1.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/panorama-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-03-20T17:19:11+00:00\n"
+"POT-Creation-Date: 2024-03-09T13:05:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.6.0\n"
+"X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: panorama-block\n"
 
 #. Plugin Name of the plugin
-msgid "Panorama - Gutenberg Block"
+msgid "Panorama Block - Lightweight 360 Degree panorama viewer"
 msgstr ""
 
 #. Description of the plugin
@@ -31,101 +31,101 @@ msgid "http://bplugins.com"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:178
+#: dist/editor.js:3018
 msgid "Image"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:179
+#: dist/editor.js:3019
 msgid "Video"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:183
+#: dist/editor.js:3023
 msgid "General"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:184
+#: dist/editor.js:3024
 msgid "Style"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:202
+#: dist/editor.js:3044
 msgid "Panorama Settings"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:204
+#: dist/editor.js:3046
 msgid "Panorama Type:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:209
+#: dist/editor.js:3051
 msgid "Panorama Source:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:210
+#: dist/editor.js:3052
 msgid "Enter Image URL"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:212
+#: dist/editor.js:3054
 msgid "Enter Video URL"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:214
+#: dist/editor.js:3056
 msgid "Width:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:216
+#: dist/editor.js:3058
 msgid "height:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:231
+#: dist/editor.js:3073
 msgid "Auto Rotate Speed:"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:243
+#: dist/editor.js:3085
 msgid "Panorama in left"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:244
+#: dist/editor.js:3086
 msgid "Panorama in center"
 msgstr ""
 
 #: dist/editor.js:1
-#: dist/editor.js:245
+#: dist/editor.js:3087
 msgid "Panorama in right"
 msgstr ""
 
-#: block.json
+#: inc/block.json
 msgctxt "block title"
 msgid "Panorama - Gutenberg Block"
 msgstr ""
 
-#: block.json
+#: inc/block.json
 msgctxt "block description"
 msgid "Panoramic 360 Degree Views."
 msgstr ""
 
-#: block.json
+#: inc/block.json
 msgctxt "block keyword"
 msgid "panorama"
 msgstr ""
 
-#: block.json
+#: inc/block.json
 msgctxt "block keyword"
 msgid "360 Degree"
 msgstr ""
 
-#: block.json
+#: inc/block.json
 msgctxt "block keyword"
 msgid "panoramic"
 msgstr ""

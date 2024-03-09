@@ -2,12 +2,10 @@ import { __ } from '@wordpress/i18n';
 import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
 import { PanelBody, __experimentalUnitControl as UnitControl, SelectControl, PanelRow, RangeControl, ToggleControl } from '@wordpress/components';
 
-// Settings Components
-import Title from '../../Components/Title';
-import { InlineDetailMediaUpload } from '../../Components/MediaControl';
-import { pxUnit, perUnit } from '../../Components/utils/options';
+import { Label, InlineDetailMediaUpload } from '../../../../../Components';
+import { pxUnit, perUnit } from '../../../../../Components/utils/options';
 
-import { panoTypes } from './utils/options';
+import { panoTypes } from '../../../utils/options';
 
 const Settings = ({ attributes, setAttributes }) => {
 	const { panoType, panoImage, panoVideo, width, height, autoRotate, rotateSpeed, hideControl, autoPlay, videoMute, videoLoop, alignment } = attributes;
@@ -20,12 +18,12 @@ const Settings = ({ attributes, setAttributes }) => {
 
 			<PanelBody className='bPlPanelBody' title={__('Panorama Settings', 'panorama-block')}>
 				<PanelRow>
-					<Title className=''>{__('Panorama Type:', 'panorama-block')}</Title>
+					<Label className=''>{__('Panorama Type:', 'panorama-block')}</Label>
 
 					<SelectControl value={panoType} onChange={val => setAttributes({ panoType: val })} options={panoTypes} />
 				</PanelRow>
 
-				<Title>{__('Panorama Source:', 'panorama-block')}</Title>
+				<Label>{__('Panorama Source:', 'panorama-block')}</Label>
 				{'image' === panoType && <InlineDetailMediaUpload value={panoImage} types={['image']} onChange={val => setAttributes({ panoImage: val })} placeholder={__('Enter Image URL', 'panorama-block')} />}
 
 				{'video' === panoType && <InlineDetailMediaUpload value={panoVideo} types={['video']} onChange={val => setAttributes({ panoVideo: val })} placeholder={__('Enter Video URL', 'panorama-block')} />}
@@ -47,7 +45,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					<ToggleControl className='mt20' label='Auto Rotate' checked={autoRotate} onChange={val => setAttributes({ autoRotate: val })} />
 
 					{autoRotate && <>
-						<Title>{__('Auto Rotate Speed:', 'panorama-block')}</Title>
+						<Label>{__('Auto Rotate Speed:', 'panorama-block')}</Label>
 						<RangeControl value={rotateSpeed} onChange={val => setAttributes({ rotateSpeed: val })} min={-100} max={100} step={1} />
 					</>}
 
