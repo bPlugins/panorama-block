@@ -3,7 +3,7 @@
  * Plugin Name: Panorama Block - Lightweight 360 Degree panorama viewer
  * Description: Show your story or Memories on the web.
  * Version: 1.0.5
- * Author: bPlugins LLC
+ * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
