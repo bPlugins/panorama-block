@@ -1,10 +1,10 @@
 === Panorama Block - Lightweight 360 degree panorama viewer ===
-Contributors: bplugins, abuhayat, charlescormier
+Contributors: bplugins, abuhayat, charlescormier, shamim10
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, panorama, panoramic, 360 degree, image video viewer
 Requires at least: 6.5+
 Tested up to: 6.7.2
-Stable tag: 1.0.5
+Stable tag: 1.1.0
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -105,6 +105,9 @@ You can post your questions on the [support forum here](https://wordpress.org/pl
 
 
 == Changelog ==
+
+= 1.1.0 - 16 April 25 =
+* Fix Autorotate speed issue and customize settings panel.
 
 = 1.0.5 - 9 Mar 24 =
 * Fix live url issue.

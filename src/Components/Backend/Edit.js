@@ -1,41 +1,48 @@
 import { useEffect } from 'react';
-
+import { __ } from '@wordpress/i18n';
 import Settings from './Settings/Settings';
-import { config } from '../../utils/functions';
+import PanoramaRenderer from '../Common/PanoramaRenderer';
+import { MediaPlaceholder } from '../../../../bpl-tools/Components';
+import { updateData } from '../../../../bpl-tools/utils/functions';
 
 const Edit = (props) => {
 	const { className, attributes, setAttributes, clientId, isSelected } = props;
-	const { panoType, panoImage, panoVideo, width, height, autoRotate, rotateSpeed, hideControl, autoPlay, videoMute, videoLoop, alignment } = attributes;
+	const {panoType, panoImage, panoVideo} = attributes;
 
 	useEffect(() => {
 		clientId && setAttributes({ cId: clientId });
-	}, [clientId]); // Set & Update clientId to cId
+	}, [clientId]);
 
-	useEffect(() => {
-		const containerEl = document.querySelector(`#bpgbPanorama-${clientId} .bpgbPanorama`);
-		containerEl.innerHTML = '';
-
-		config(attributes, containerEl);
-	}, [panoType, panoImage, panoVideo, width, height, autoRotate, rotateSpeed, hideControl, autoPlay, videoMute, videoLoop]);
 
 	return <>
 		<Settings attributes={attributes} setAttributes={setAttributes} />
 
 		<div className={className} id={`bpgbPanorama-${clientId}`}>
+
 			{!isSelected && <div className='panoramaEditorAbsolute'></div>}
 
-			<style dangerouslySetInnerHTML={{
-				__html: `
-				#bpgbPanorama-${clientId}{
-					text-align: ${alignment};
-				}
-				#bpgbPanorama-${clientId} .bpgbPanorama{
-					width: ${width};
-					height: ${height};
-				}`
-			}} />
+			{panoType === "image" ? (
+				panoImage?.url ? (
+					<PanoramaRenderer attributes={attributes} id={`bpgbPanorama-${clientId}`} />
+				) : (
+					<MediaPlaceholder
+						type="image"
+						placeholder={__("Paste or type an image URL", "panorama-block")}
+						onChange={({ url }) => setAttributes({ panoImage: updateData(panoImage, url, 'url') })}
+					/>
+				)
+			) : panoType === "video" ? (
+				panoVideo?.url ? (
+					<PanoramaRenderer attributes={attributes} id={`bpgbPanorama-${clientId}`} />
+				) : (
+					<MediaPlaceholder
+						type="video"
+						placeholder={__("Paste or type a video URL", "panorama-block")}
+						onChange={({ url }) => setAttributes({ panoVideo: updateData(panoVideo, url, 'url') })}
+					/>
+				)
+			) : null}
 
-			<div className='bpgbPanorama'></div>
 		</div>
 	</>
 };

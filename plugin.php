@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Panorama Block - Lightweight 360 Degree panorama viewer
  * Description: Show your story or Memories on the web.
- * Version: 1.0.5
+ * Version: 1.1.0
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -14,8 +14,25 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'BPGB_VERSION', 'localhost' === $_SERVER[ 'HTTP_HOST' ] ? time() : '1.0.5' );
+define( 'BPGB_VERSION', 'localhost' === $_SERVER[ 'HTTP_HOST' ] ? time() : '1.1.0' );
 define( 'BPGB_DIR_URL', plugin_dir_url( __FILE__ ) );
-define( 'BPGB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-require_once BPGB_DIR_PATH . 'inc/block.php';
+
+class BPGBBlock{
+	function __construct(){
+		add_action( 'init', [$this, 'onInit'] );
+		add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
+	}
+
+    function onInit(){
+        register_block_type(__DIR__ . '/build');
+    }
+
+	function enqueueBlockAssets(){ 
+		wp_enqueue_script( 'threeJS', BPGB_DIR_URL . 'assets/js/three.min.js', [], BPGB_VERSION, true ); 
+		wp_enqueue_script( 'panoramaJS', BPGB_DIR_URL . 'assets/js/panorama.min.js', [ 'threeJS' ], BPGB_VERSION, true );
+	}
+
+	
+}
+new BPGBBlock;

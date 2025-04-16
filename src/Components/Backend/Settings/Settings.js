@@ -1,10 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
 import { PanelBody, __experimentalUnitControl as UnitControl, SelectControl, PanelRow, RangeControl, ToggleControl } from '@wordpress/components';
-
-import { Label, InlineDetailMediaUpload } from '../../../../../Components';
-import { pxUnit, perUnit } from '../../../../../Components/utils/options';
-
+import { BBlocksAds, Label, InlineDetailMediaUpload } from "../../../../../bpl-tools/Components";
+import { pxUnit, perUnit } from '../../../../../bpl-tools/utils/options';
 import { panoTypes } from '../../../utils/options';
 
 const Settings = ({ attributes, setAttributes }) => {
@@ -19,20 +17,45 @@ const Settings = ({ attributes, setAttributes }) => {
 			<PanelBody className='bPlPanelBody' title={__('Panorama Settings', 'panorama-block')}>
 				<PanelRow>
 					<Label className=''>{__('Panorama Type:', 'panorama-block')}</Label>
-
 					<SelectControl value={panoType} onChange={val => setAttributes({ panoType: val })} options={panoTypes} />
 				</PanelRow>
 
-				<Label>{__('Panorama Source:', 'panorama-block')}</Label>
-				{'image' === panoType && <InlineDetailMediaUpload value={panoImage} types={['image']} onChange={val => setAttributes({ panoImage: val })} placeholder={__('Enter Image URL', 'panorama-block')} />}
+				{((panoType === "image" && panoImage?.url) || (panoType === "video" && panoVideo?.url)) && <Label>{__('Panorama Source:', 'panorama-block')}</Label>}
 
-				{'video' === panoType && <InlineDetailMediaUpload value={panoVideo} types={['video']} onChange={val => setAttributes({ panoVideo: val })} placeholder={__('Enter Video URL', 'panorama-block')} />}
+				{('image' === panoType && panoImage?.url) && <InlineDetailMediaUpload value={panoImage} types={['image']} onChange={val => setAttributes({ panoImage: val })} placeholder={__('Enter Image URL', 'panorama-block')} />}
 
-				<UnitControl className='mt20' label={__('Width:', 'panorama-block')} labelPosition='left' value={width} onChange={val => setAttributes({ width: val })} units={[pxUnit(), perUnit()]} />
+				{('video' === panoType && panoVideo?.url) && <InlineDetailMediaUpload value={panoVideo} types={['video']} onChange={val => setAttributes({ panoVideo: val })} placeholder={__('Enter Video URL', 'panorama-block')} />}
 
-				<UnitControl className='mt20' label={__('height:', 'panorama-block')} labelPosition='left' value={height} onChange={val => setAttributes({ height: val })} units={[pxUnit(), perUnit()]} />
+				{((panoType === "image" && panoImage?.url) || (panoType === "video" && panoVideo?.url)) && (<>
+					<UnitControl
+						className='mt20'
+						label={__('Width:', 'panorama-block')}
+						labelPosition='left' value={width}
+						onChange={val => setAttributes({ width: val })}
+						units={[pxUnit(), perUnit()]} />
 
-				{'video' === panoType && <>
+					<UnitControl
+						className='mt20'
+						label={__('height:', 'panorama-block')}
+						labelPosition='left'
+						value={height}
+						onChange={val => setAttributes({ height: val })}
+						units={[pxUnit(), perUnit()]}
+					/>
+
+				</>)}
+
+				{(panoType === "image" && panoImage?.url) && <>
+					<ToggleControl className='mt20' label='Auto Rotate' checked={autoRotate} onChange={val => setAttributes({ autoRotate: val })} />
+
+					{autoRotate && <>
+						<Label>{__('Auto Rotate Speed:', 'panorama-block')}</Label>
+						<RangeControl value={rotateSpeed} onChange={val => setAttributes({ rotateSpeed: val })} min={-100} max={100} step={0.5} />
+					</>}
+
+				</>}
+
+				{(panoType === "video" && panoVideo?.url) && <>
 					<ToggleControl className='mt20' label='Auto Play' checked={autoPlay} onChange={val => setAttributes({ autoPlay: val })} />
 
 					<ToggleControl className='mt10' label='Video Mute' checked={videoMute} onChange={val => setAttributes({ videoMute: val })} />
@@ -40,17 +63,8 @@ const Settings = ({ attributes, setAttributes }) => {
 					<ToggleControl className='mt10' label='Video Loop' checked={videoLoop} onChange={val => setAttributes({ videoLoop: val })} />
 				</>}
 
+				{((panoType === "image" && panoImage?.url) || (panoType === "video" && panoVideo?.url)) && <ToggleControl className='mt10' label='Hide Control' checked={hideControl} onChange={val => setAttributes({ hideControl: val })} />}
 
-				{'image' === panoType && <>
-					<ToggleControl className='mt20' label='Auto Rotate' checked={autoRotate} onChange={val => setAttributes({ autoRotate: val })} />
-
-					{autoRotate && <>
-						<Label>{__('Auto Rotate Speed:', 'panorama-block')}</Label>
-						<RangeControl value={rotateSpeed} onChange={val => setAttributes({ rotateSpeed: val })} min={-100} max={100} step={1} />
-					</>}
-
-					<ToggleControl className='mt20' label='Hide Control' checked={hideControl} onChange={val => setAttributes({ hideControl: val })} />
-				</>}
 			</PanelBody>
 		</InspectorControls>
 
