@@ -10,6 +10,10 @@ const plugins = defaultConfig.plugins.filter(p => {
 
 module.exports = {
 	...defaultConfig,
+	entry: {
+		...defaultConfig.entry(),
+		'admin-dashboard': './src/bplugins-admin/dashboard.js'
+	},
 	plugins: [
 		...plugins,
 		new ESLintPlugin()

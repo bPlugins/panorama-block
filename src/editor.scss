@@ -7,5 +7,14 @@
 		position: absolute;
 		top: 0;
 		left: 0;
+		z-index: 10;
+	}
+	
+}
+
+.bPlInlineMediaUpload{
+	.components-button.button.button-primary.has-icon{
+		border-radius: 0 !important;
+		height: 32px !important;
 	}
 }

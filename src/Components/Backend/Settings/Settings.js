@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
 import { PanelBody, __experimentalUnitControl as UnitControl, SelectControl, PanelRow, RangeControl, ToggleControl } from '@wordpress/components';
-import { BBlocksAds, Label, InlineDetailMediaUpload } from "../../../../../bpl-tools/Components";
+import { Label, InlineDetailMediaUpload } from "../../../../../bpl-tools/Components";
 import { pxUnit, perUnit } from '../../../../../bpl-tools/utils/options';
 import { panoTypes } from '../../../utils/options';
 
@@ -10,10 +10,6 @@ const Settings = ({ attributes, setAttributes }) => {
 
 	return <>
 		<InspectorControls>
-			<div className='bPlInspectorInfo'>
-				<BBlocksAds />
-			</div>
-
 			<PanelBody className='bPlPanelBody' title={__('Panorama Settings', 'panorama-block')}>
 				<PanelRow>
 					<Label className=''>{__('Panorama Type:', 'panorama-block')}</Label>

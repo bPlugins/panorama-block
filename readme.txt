@@ -1,58 +1,39 @@
-=== Panorama Block - Lightweight 360 degree panorama viewer ===
-Contributors: bplugins, abuhayat, charlescormier, shamim10
+=== Panorama Block – Display 360-Degree Panoramic Views ===
+Contributors: bplugins, abuhayat, shamim10
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, panorama, panoramic, 360 degree, image video viewer
-Requires at least: 6.5+
-Tested up to: 6.7.2
-Stable tag: 1.1.0
+Requires at least: 6.5
+Tested up to: 7.0
+Stable tag: 1.2.0
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
-
 
 Panorama is a Lightweight 360 degree panorama viewer block for Gutenberg editor.
 
 == Description ==
 
-Panorama is a 360 degree panorama viewer Gutenberg Block that lets you display your panoramic images/videos on your websites within a few clicks. This Gutenberg block supports a variety of panoramic files such as .png, .jpeg, .mp4 and so on. The plugin is very easy to use and anyone can use the plugin easily without any technical knowledge.
+Panorama is a 360-degree panorama viewer Gutenberg Block that lets you display your panoramic images and videos on your websites within a few clicks. This Gutenberg block supports a variety of panoramic files such as .png, .jpeg, .mp4, and so on. The plugin is very easy to use, and anyone can configure the viewer without any technical knowledge.
 
+= Key Features =
+- **spherical 360° View**: Spherical texture projections powered by WebGL/Three.js.
+- **Image & Video Support**: Supports panoramic images (PNG, JPEG) and video formats (MP4, WebM).
+- **Auto-Rotation**: Keeps visitors engaged by panning views automatically.
+- **Speed Control**: Set custom rotation speed dynamically inside the editor.
+- **Toggle Viewer Controls**: Show or hide user controls for manual panning, zooming, and dragging.
+- **Autoplay, Mute, & Loop**: Custom playback settings for 360-degree video block configurations.
+- **Uninstall Data Clean-up**: Safe option to delete settings from the database upon deletion.
 
-= Features =
-- **Fully Customizable**: All the options you need to arrange the showcase to your liking are available here.
+== Source Code ==
 
+You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository: 
+[**Panorama Block on GitHub**](https://github.com/bPlugins/panorama-block)
 
-= How to use =
-- First, install the Panorama Block plugin
-- Add the Panorama Block from the block category called "Widgets" in the Gutenberg editor.
-- You can change block settings from the right-side settings sidebar.
-- Enjoy!
-
-* For installation help click on Installation Tab
-
-
-= Feedback =
-- Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
-
-
-### ⭐ Check out the Parent Plugin of this plugin-
-
-🔥 **[B Blocks](https://bblockswp.com)** – Best gutenberg blocks collections for WordPress.
-
-
-### ⭐ Check out our other WordPress Plugins-
-
-🔥 **[Html5 Audio Player](https://bplugins.com/products/html5-audio-player)** – Best audio player plugin for WordPress.
-
-🔥 **[Html5 Video Player](https://bplugins.com/products/html5-video-player)** – Best video player plugin for WordPress.
-
-🔥 **[PDF Poster](https://bplugins.com/products/pdf-poster)** – A fully-featured PDF Viewer Plugin for WordPress.
-
-🔥 **[Document Embedder](https://bplugins.com/products/document-embedder)** – Best WordPress Document Embedder Plugin.
-
-🔥 **[3D Viewer](https://bplugins.com/products/3d-viewer)** – Display interactive 3D models on the webs.
-
-🔥 **[Advanced Post Block](https://bplugins.com/products/advanced-post-block)** – Best Post Display Plugin for WordPress.
-
+= bpl-tools =
+* Source / GitHub: https://github.com/bPlugins/bpl-tools
+* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
+* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
 
 == Installation ==
 
@@ -70,7 +51,6 @@ Panorama is a 360 degree panorama viewer Gutenberg Block that lets you display y
 = Manually: =
 1. Download and upload the **Panorama Block** plugin to the **`/wp-content/plugins/`** directory
 2. Activate the plugin through the Plugins menu in WordPress
-
 
 == Frequently Asked Questions ==
 
@@ -94,6 +74,8 @@ You can use unlimited times as you want.
 
 You can post your questions on the [support forum here](https://wordpress.org/plugins/panorama-block)
 
+= Where do I report security bugs found in this plugin? =
+Please report security bugs found in the source code of the Panorama Block plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fc6a6-d574-4ed6-8f73-f7f35f6b8bd3). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 == Screenshots ==
 
@@ -103,27 +85,38 @@ You can post your questions on the [support forum here](https://wordpress.org/pl
 4. Demo
 5. Output
 
-
 == Changelog ==
 
+= 1.2.0 - 14 June, 2026 =
+* **Added:** Added modern settings and welcome dashboard panel.
+* **Added:** Added data cleanup option on uninstall.
+* **Added:** Added automated release zip packaging configuration.
+* **Added:** Added automatic dashboard redirect on plugin activation.
+* **Fixed:** Resolved Gutenberg editor crash under apiVersion 3.
+* **Fixed:** Resolved block selection and dragging rotation conflicts in block editor.
+* **Fixed:** Resolved phpcs and WordPress VIP checker warnings.
+
+= 1.1.1 - 6 May 25 =
+* **Fixed:** Fix InlineMedia in settings panel.
+
 = 1.1.0 - 16 April 25 =
-* Fix Autorotate speed issue and customize settings panel.
+* **Fixed:** Fix Autorotate speed issue and customize settings panel.
 
 = 1.0.5 - 9 Mar 24 =
-* Fix live url issue.
+* **Fixed:** Fix live url issue.
 
 = 1.0.4 =
-* Improve Performance
+* **Improved:** Performance
 
 = 1.0.3 =
-* Not loading assets if block is not present
+* **Fixed:** Not loading assets if block is not present
 
 = 1.0.2 =
-* Fix backend select
+* **Fixed:** Fix backend select
 
 = 1.0.1 =
-* Added Screenshots
-* Improve Performance.
+* **Added:** Screenshots
+* **Improved:** Performance.
 
 = 1.0.0 =
-* Initial Release.
+* **Added:** Initial Release.
