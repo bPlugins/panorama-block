@@ -76,6 +76,14 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			type: 'update',
+			version: '1.2.1 - 08 July, 2026',
+			list: [
+				'Updated: Updated readme documentation with Live Demo and Premium upgrade links.',
+				'Added: Added WordPress Playground Integration with blueprint configuration.'
+			]
+		},
+		{
 			type: 'new',
 			version: '1.2.0 - 14 June, 2026',
 			list: [

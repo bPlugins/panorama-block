@@ -5,9 +5,22 @@
 [![WordPress Support](https://img.shields.io/badge/WordPress-6.5+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/panorama-block/)
 [![PHP Support](https://img.shields.io/badge/PHP-7.1+-777bb4.svg?style=flat-square&logo=php)](https://wordpress.org/plugins/panorama-block/)
 [![GPLv3 License](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)](https://wordpress.org/plugins/panorama-block/)
-[![Stable Version](https://img.shields.io/badge/Version-1.2.0-blue.svg?style=flat-square)](https://wordpress.org/plugins/panorama-block/)
+[![Stable Version](https://img.shields.io/badge/Version-1.2.1-blue.svg?style=flat-square)](https://wordpress.org/plugins/panorama-block/)
 
 **Panorama Block** is a lightweight, responsive, and easy-to-use Gutenberg block plugin for WordPress. It allows you to display panoramic 360-degree images and videos seamlessly on your web pages, creating interactive stories and memories for your website visitors.
+
+---
+
+## 🔗 Quick Links
+
+### 🌐 Free Version Demos (Panorama Block)
+* **[Live Image Demo (Free Version)](https://bblockswp.com/demo/panorama-image-360/)**
+* **[Live Video Demo (Free Version)](https://bblockswp.com/demo/panorama-video/)**
+* **[Advanced Panorama Demos (Pro Version)](https://bplugins.com/products/panorama/#demos)**
+
+### ⚡ Pro Version (Panorama Viewer Pro)
+*Panorama Viewer Pro contains all free features of Panorama Block plus virtual tours, hotspots, markers, Google Street View, and WooCommerce support.*
+* **[Get Panorama Viewer Pro (Pricing)](https://bplugins.com/products/panorama/pricing/)**
 
 ---
 

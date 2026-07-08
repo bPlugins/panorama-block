@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Panorama Block – Display 360-Degree Panoramic Views
  * Description: Show your story or Memories on the web.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -14,7 +14,7 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'BPGB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.0' );
+define( 'BPGB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.1' );
 define( 'BPGB_DIR_URL', plugin_dir_url( __FILE__ ) );
 
 

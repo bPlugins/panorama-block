@@ -1,6 +1,6 @@
 {
 	"name": "panorama-block",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"description": "Show your story or memories on the web.",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",

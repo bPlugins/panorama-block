@@ -6,7 +6,7 @@ import { pxUnit, perUnit } from '../../../../../bpl-tools/utils/options';
 import { panoTypes } from '../../../utils/options';
 
 const Settings = ({ attributes, setAttributes }) => {
-	const { panoType, panoImage, panoVideo, width, height, autoRotate, rotateSpeed, hideControl, autoPlay, videoMute, videoLoop, alignment } = attributes;
+	const { panoType, panoImage, panoVideo, width, height, autoRotate, rotateSpeed, hideControl, autoPlay, videoMute, videoLoop, alignment, } = attributes || {};
 
 	return <>
 		<InspectorControls>
@@ -15,6 +15,8 @@ const Settings = ({ attributes, setAttributes }) => {
 					<Label className=''>{__('Panorama Type:', 'panorama-block')}</Label>
 					<SelectControl value={panoType} onChange={val => setAttributes({ panoType: val })} options={panoTypes} />
 				</PanelRow>
+
+
 
 				{((panoType === "image" && panoImage?.url) || (panoType === "video" && panoVideo?.url)) && <Label>{__('Panorama Source:', 'panorama-block')}</Label>}
 

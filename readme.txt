@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, panorama, panoramic, 360 degree, image video viewer
 Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -15,8 +15,17 @@ Panorama is a Lightweight 360 degree panorama viewer block for Gutenberg editor.
 
 Panorama is a 360-degree panorama viewer Gutenberg Block that lets you display your panoramic images and videos on your websites within a few clicks. This Gutenberg block supports a variety of panoramic files such as .png, .jpeg, .mp4, and so on. The plugin is very easy to use, and anyone can configure the viewer without any technical knowledge.
 
+= Live Demos =
+* [Image Panorama Demo (Free Version)](https://bblockswp.com/demo/panorama-image-360/)
+* [Video Panorama Demo (Free Version)](https://bblockswp.com/demo/panorama-video/)
+* [Advanced Panorama Demos (Pro Version)](https://bplugins.com/products/panorama/#demos)
+
+= Get Pro (Panorama Viewer) =
+Looking for advanced features like interactive Virtual Tours with multi-scene support, markers, custom hotspots, Google Street View, and WooCommerce integration? The premium version **Panorama Viewer Pro** includes all features of the free Panorama Block plugin, plus these powerful tools to create immersive experiences.
+* [Upgrade to Panorama Viewer Pro](https://bplugins.com/products/panorama/pricing/)
+
 = Key Features =
-- **spherical 360° View**: Spherical texture projections powered by WebGL/Three.js.
+- **Spherical 360° View**: Spherical texture projections powered by WebGL/Three.js.
 - **Image & Video Support**: Supports panoramic images (PNG, JPEG) and video formats (MP4, WebM).
 - **Auto-Rotation**: Keeps visitors engaged by panning views automatically.
 - **Speed Control**: Set custom rotation speed dynamically inside the editor.
@@ -86,6 +95,10 @@ Please report security bugs found in the source code of the Panorama Block plugi
 5. Output
 
 == Changelog ==
+
+= 1.2.1 - 8 July, 2026 =
+* **Improved:** Updated readme documentation with Live Demo and Premium upgrade links.
+* **Added:** Added WordPress Playground Integration with blueprint configuration.
 
 = 1.2.0 - 14 June, 2026 =
 * **Added:** Added modern settings and welcome dashboard panel.
