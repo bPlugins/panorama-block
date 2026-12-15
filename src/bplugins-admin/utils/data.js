@@ -2,6 +2,7 @@ import { gutenbergTabIcon } from "./icons";
 // The logo and banner are bundled, so the dashboard loads no images from other servers.
 import logoImg from '../images/icon-128x128.png';
 import bannerImg from '../images/banner-772x250.jpg';
+import productImg from '../images/panorama.png';
 
 const slug = 'panorama-block';
 
@@ -21,7 +22,7 @@ export const dashboardInfo = (info) => {
 		media: {
 			logo: logoImg,
 			banner: bannerImg,
-			thumbnail: bannerImg,
+			thumbnail: productImg,
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
@@ -126,8 +127,14 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogsLimit: 5,
 	changelogsReadMoreLabel: 'View More Changelogs',
 	moreFeatures: [
-		'Virtual tours with several scenes and hotspots',
+		'7 Gutenberg blocks and 8 Elementor widgets',
+		'Virtual tours with as many scenes and hotspots as you need',
 		'Google Street View and 3D images',
-		'Product Spot hotspots, also on WooCommerce product pages'
+		'Cubemap and cylindrical panorama photos',
+		'Gyroscope navigation on phones and tablets',
+		'A custom starting view: pitch, yaw and zoom',
+		'Product Spot hotspots on WooCommerce product pages',
+		'A 360 analytics dashboard with 7, 30 and 90 day views',
+		'Embed code to show a panorama on another website'
 	]
 })
