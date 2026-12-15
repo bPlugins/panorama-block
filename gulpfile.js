@@ -14,12 +14,15 @@ function bundle() {
       "!package.json",
       "!package-lock.json",
       "!webpack.config.js",
+      "!babel.config.js",
+      "!bin/**",
       "!.gitignore",
       "!.eslintrc.js",
       "!README.md",
       "!readme.md",
-      "!todo.txt"
-    ])
+      "!todo.txt",
+      "!scripts/**"
+    ], { encoding: false }) // gulp 5 reads files as UTF-8 by default, which corrupts images/fonts
     .pipe(gulp.dest("bundled/panorama-block"));
 }
 
@@ -28,7 +31,7 @@ exports.bundle = bundle;
 exports.zip = () => {
   return (
     gulp
-      .src(["bundled/**"])
+      .src(["bundled/**"], { encoding: false })
       .pipe(zip("panorama-block.zip"))
       .pipe(gulp.dest("zip"))
   );

@@ -3,11 +3,11 @@ Contributors: bplugins, abuhayat, shamim10
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, panorama, panoramic, 360 degree, image video viewer
 Requires at least: 6.5
-Tested up to: 7.0
-Stable tag: 1.2.1
+Tested up to: 7.2
+Stable tag: 1.2.2
 Requires PHP: 7.1
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Panorama is a Lightweight 360 degree panorama viewer block for Gutenberg editor.
 
@@ -18,11 +18,12 @@ Panorama is a 360-degree panorama viewer Gutenberg Block that lets you display y
 = Live Demos =
 * [Image Panorama Demo (Free Version)](https://bblockswp.com/demo/panorama-image-360/)
 * [Video Panorama Demo (Free Version)](https://bblockswp.com/demo/panorama-video/)
-* [Advanced Panorama Demos (Pro Version)](https://bplugins.com/products/panorama/#demos)
+* [Advanced Panorama Demos (Panorama Viewer)](https://bplugins.com/products/panorama/#demos)
 
-= Get Pro (Panorama Viewer) =
-Looking for advanced features like interactive Virtual Tours with multi-scene support, markers, custom hotspots, Google Street View, and WooCommerce integration? The premium version **Panorama Viewer Pro** includes all features of the free Panorama Block plugin, plus these powerful tools to create immersive experiences.
-* [Upgrade to Panorama Viewer Pro](https://bplugins.com/products/panorama/pricing/)
+= Need more? Panorama Viewer =
+Panorama Viewer is our full panorama plugin. It also shows 3D images, virtual tours with several scenes and hotspots, Google Street View and Product Spot hotspots for WooCommerce product pages. It has a free version on WordPress.org and a Pro version with more features.
+* [Panorama Viewer (free) on WordPress.org](https://wordpress.org/plugins/panorama/)
+* [Panorama Viewer Pro](https://bplugins.com/products/panorama/pricing/)
 
 = Key Features =
 - **Spherical 360° View**: Spherical texture projections powered by WebGL/Three.js.
@@ -35,14 +36,31 @@ Looking for advanced features like interactive Virtual Tours with multi-scene su
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository: 
-[**Panorama Block on GitHub**](https://github.com/bPlugins/panorama-block)
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/panorama-block (release tag `v1.2.2`: https://github.com/bPlugins/panorama-block/releases/tag/v1.2.2). You can report bugs and contribute there too.
 
-= bpl-tools =
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
-* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+How to build it:
+
+1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0) for its editor controls and admin dashboard. Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/panorama-block`).
+2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/` and makes the zip.
+
+The viewer libraries in `assets/js` are not minified, see "Third-Party Libraries".
+
+== External Services ==
+
+This plugin does not call any service of ours. It loads nothing from other servers: the panorama image or video is loaded from the address you enter in the block, and no fonts or images come from other sites. The bundled Panolens.js also contains a Google Street View panorama type; this plugin never uses it, so nothing is requested from Google.
+
+= Live demos on the dashboard page =
+The Demos tab of the admin-only dashboard links to live demos on bblockswp.com. Nothing is loaded from the demo site inside WordPress; a demo opens in a new tab only when you click its link, and the demo site then receives your IP address and browser details. bblockswp.com is run by bPlugins.
+Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugins.com/privacy-policy/
+
+The "Our Plugins" screen of the dashboard is bundled with the plugin; it makes no request to bPlugins. Its install links go to WordPress's own plugin install screen.
+
+== Third-Party Libraries ==
+
+* **Panolens.js 0.12.0 (r12)** — the 360° viewer. Source: https://github.com/pchen66/panolens.js. License: MIT. `assets/js/panolens.js` is not minified: it is `js/panolens/panolens.js` of the Panolens website build (gh-pages branch, commit ae0cff6, 30 June 2020: https://github.com/pchen66/panolens.js/blob/ae0cff6c8abdf59657f542e1142599dd27b2a4f7/js/panolens/panolens.js), the build made for three.js r117. It includes Tween.js 18.5.0 (MIT). Panolens is no longer developed. bPlugins changes, marked "bPlugins change" in the file: the PanoMoments panorama types and their obfuscated loader, which called panomoments.com, are removed (this plugin does not use them); a viewer that is removed while its image is still loading does not throw an error; and a touchend event without touches is ignored.
+* **three.js r117** — WebGL rendering used by Panolens.js. Source: https://github.com/mrdoob/three.js. License: MIT. The official `build/three.min.js` of three.js 0.117.1, unchanged. The Panolens.js build above is made for r117, and newer three.js versions removed features it uses.
+* **React Router 7** (MIT, https://github.com/remix-run/react-router): the admin dashboard tabs. Compiled into `build/`.
+* **Immer 11** (MIT, https://github.com/immerjs/immer): editor settings updates. Compiled into `build/`.
 
 == Installation ==
 
@@ -81,7 +99,7 @@ You can use unlimited times as you want.
 
 = Where can I get support? =
 
-You can post your questions on the [support forum here](https://wordpress.org/plugins/panorama-block)
+You can post your questions on the [support forum here](https://wordpress.org/support/plugin/panorama-block/)
 
 = Where do I report security bugs found in this plugin? =
 Please report security bugs found in the source code of the Panorama Block plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fc6a6-d574-4ed6-8f73-f7f35f6b8bd3). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
@@ -91,10 +109,16 @@ Please report security bugs found in the source code of the Panorama Block plugi
 1. Select From the Editor
 2. Image Panorama Settings
 3. Video Panorama Settings
-4. Demo
-5. Output
+4. Output
 
 == Changelog ==
+
+= 1.2.2 - 15 December, 2026 =
+* **Security:** Width, height and alignment values are checked before they are used in CSS.
+* **Privacy:** The dashboard images are bundled and the dashboard loads no Google Fonts. Demos open only when clicked.
+* **Fix:** The viewer scripts load only on pages with a Panorama block, and each viewer is removed when its block is. Panolens.js is included as readable source, without its PanoMoments code.
+* **Fix:** The text of the block settings can be translated.
+* **Update:** React Router 7.18.7 and Immer 11.2.14.
 
 = 1.2.1 - 8 July, 2026 =
 * **Improved:** Updated readme documentation with Live Demo and Premium upgrade links.

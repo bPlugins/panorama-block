@@ -1,4 +1,7 @@
 import { gutenbergTabIcon } from "./icons";
+// The logo and banner are bundled, so the dashboard loads no images from other servers.
+import logoImg from '../images/icon-128x128.png';
+import bannerImg from '../images/banner-772x250.jpg';
 
 const slug = 'panorama-block';
 
@@ -11,36 +14,34 @@ export const dashboardInfo = (info) => {
 		description: 'Show your story or memories on the web using a lightweight 360 degree panorama viewer. Embed panoramic views seamlessly into your pages and posts.',
 		slug,
 		version,
-		isPremium: true,
-		hasPro: false,
 		deleteDataOnUninstall,
 		uninstallNonce,
 		adminUrl,
-		displayOurPlugins: false,
+		displayOurPlugins: true,
 		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/panorama.png`,
+			logo: logoImg,
+			banner: bannerImg,
+			thumbnail: bannerImg,
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
-			docs: `https://bblockswp.com/docs/panorama`,
+			landing: 'https://bplugins.com/products/panorama/',
+			docs: `https://wordpress.org/plugins/${slug}/#installation`,
+			featureRequest: 'https://bplugins.com/products/panorama/roadmap-and-ideas/'
 		}
 	}
 }
 
+const panoramaIcon = <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+	<circle cx="12" cy="12" r="9" />
+	<path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+</svg>;
+
+// Each demo opens on the demo site in a new tab, only when it is clicked.
 export const demoInfo = {
 	demos: [
-		{
-			title: 'Image 360°',
-			type: 'iframe',
-			url: 'https://bblockswp.com/demo/panorama-image-360/'
-		},
-		{
-			title: 'Video 360°',
-			type: 'iframe',
-			url: 'https://bblockswp.com/demo/panorama-video/'
-		}
+		{ title: 'Image 360°', url: 'https://bblockswp.com/demo/panorama-image-360/', icon: panoramaIcon },
+		{ title: 'Video 360°', url: 'https://bblockswp.com/demo/panorama-video/', icon: panoramaIcon }
 	]
 }
 
@@ -75,6 +76,17 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			type: 'fix',
+			version: '1.2.2 - 15 December, 2026',
+			list: [
+				'<strong>Security:</strong> Width, height and alignment values are checked before they are used in CSS.',
+				'<strong>Privacy:</strong> The dashboard images are bundled, and the dashboard loads no Google Fonts. Demos open only when clicked.',
+				'<strong>Fix:</strong> The viewer scripts load only on pages with a Panorama block, and each viewer is removed when its block is. The Panolens.js library is included as readable source, without its PanoMoments code.',
+				'<strong>Fix:</strong> Text of the block settings can be translated.',
+				'<strong>Update:</strong> React Router 7.18.7 and Immer 11.2.14.'
+			]
+		},
 		{
 			type: 'update',
 			version: '1.2.1 - 08 July, 2026',
@@ -113,5 +125,9 @@ export const welcomeInfo = (adminUrl) => ({
 	],
 	changelogsLimit: 5,
 	changelogsReadMoreLabel: 'View More Changelogs',
-	proFeatures: []
+	moreFeatures: [
+		'Virtual tours with several scenes and hotspots',
+		'Google Street View and 3D images',
+		'Product Spot hotspots, also on WooCommerce product pages'
+	]
 })

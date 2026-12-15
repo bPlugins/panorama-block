@@ -1,29 +1,39 @@
+// Builds the viewer inside `containerEl` and returns it, so the caller can dispose it later.
 export const config = (attributes, containerEl) => {
 	const { panoType, panoImage, panoVideo, autoRotate, rotateSpeed, hideControl, autoPlay, videoMute, videoLoop } = attributes;
+	const PANOLENS = window.PANOLENS;
+
+	if (!PANOLENS) {
+		return null;
+	}
 
 	if (panoType === 'video') {
 
 		const videoSource = panoVideo.url || '';
-		const panoramaVideo = new window.PANOLENS.VideoPanorama(videoSource, {
+		const panoramaVideo = new PANOLENS.VideoPanorama(videoSource, {
 			autoplay: autoPlay,
 			loop: videoLoop,
 			muted: videoMute
 		});
 
-		const panoramaViewer = new window.PANOLENS.Viewer({
+		const viewer = new PANOLENS.Viewer({
 			container: containerEl,
 			controlBar: hideControl
 		});
-		panoramaViewer.add(panoramaVideo);
-	} else {
-		const imageSource = panoImage.url || [];
-		const panorama = new window.PANOLENS.ImagePanorama(imageSource);
-		const viewer = new window.PANOLENS.Viewer({
-			container: containerEl,
-			autoRotate,
-			autoRotateSpeed: rotateSpeed,
-			controlBar: hideControl
-		});
-		viewer.add(panorama);
+		viewer.add(panoramaVideo);
+
+		return { viewer };
 	}
+
+	const imageSource = panoImage.url || [];
+	const panorama = new PANOLENS.ImagePanorama(imageSource);
+	const viewer = new PANOLENS.Viewer({
+		container: containerEl,
+		autoRotate,
+		autoRotateSpeed: rotateSpeed,
+		controlBar: hideControl
+	});
+	viewer.add(panorama);
+
+	return { viewer };
 }

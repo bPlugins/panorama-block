@@ -1,6 +1,6 @@
 {
 	"name": "panorama-block",
-	"version": "1.2.1",
+	"version": "1.2.2",
 	"description": "Show your story or memories on the web.",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",
@@ -9,19 +9,15 @@
 		"lint:js": "wp-scripts lint-js",
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
-		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/panorama-block.pot --exclude=\"src\" && node -e \"require('fs').copyFileSync('languages/panorama-block.pot', 'languages/panorama-block-en_US.po')\"",
-		"i18n-json": "wp i18n make-json languages/ --no-purge",
-		"i18n-mo": "wp i18n make-mo languages/",
-		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+		"i18n": "node scripts/i18n.js --pot=languages/panorama-block.pot --po=languages/panorama-block-en_US.po",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"make-zip": "npm run build && (npm run i18n || node -e \"console.log('i18n failed')\") && gulp bundle && gulp zip && node -e \"const fs = require('fs'); const rm = () => { try { fs.rmSync('bundled', { recursive: true, force: true }); } catch (e) { if (e.code === 'EPERM') { setTimeout(rm, 100); } else { throw e; } } }; rm();\""
+		"build": "wp-scripts build --webpack-copy-php && (npm run i18n || node -e \"console.log('i18n failed')\") && gulp bundle && gulp zip && node -e \"const fs = require('fs'); const rm = () => { try { fs.rmSync('bundled', { recursive: true, force: true }); } catch (e) { if (e.code === 'EPERM') { setTimeout(rm, 100); } else { throw e; } } }; rm();\""
 	},
 	"author": "Md. Shamim Islam",
-	"license": "ISC",
+	"license": "GPL-3.0-or-later",
 	"dependencies": {
-		"immer": "^10.1.1",
-		"react-router-dom": "^7.17.0"
+		"immer": "^11.2.14",
+		"react-router-dom": "^7.18.7"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^27.9.0",
@@ -30,6 +26,7 @@
 		"gulp-zip": "^6.1.0"
 	},
 	"files": [
+		"assets",
 		"build",
 		"languages",
 		"index.php",

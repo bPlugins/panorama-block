@@ -4,9 +4,9 @@ import Demos from '../../../../bpl-tools/Admin/Demos';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
 import Layout from './Layout';
-import Welcome from '../../../../bpl-tools/Admin/Welcome';
-import { demoInfo, welcomeInfo } from '../utils/data';
+import Welcome from './Welcome';
 import Settings from './Settings';
+import { demoInfo, welcomeInfo } from '../utils/data';
 
 const App = (props) => {
 	const { adminUrl } = props;

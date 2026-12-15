@@ -1,11 +1,11 @@
 # Panorama Block — Display 360-Degree Panoramic Views
 
-![Panorama Block Banner](https://ps.w.org/panorama-block/assets/banner-772x250.png)
+![Panorama Block Banner](src/bplugins-admin/images/banner-772x250.jpg)
 
 [![WordPress Support](https://img.shields.io/badge/WordPress-6.5+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/panorama-block/)
 [![PHP Support](https://img.shields.io/badge/PHP-7.1+-777bb4.svg?style=flat-square&logo=php)](https://wordpress.org/plugins/panorama-block/)
 [![GPLv3 License](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)](https://wordpress.org/plugins/panorama-block/)
-[![Stable Version](https://img.shields.io/badge/Version-1.2.1-blue.svg?style=flat-square)](https://wordpress.org/plugins/panorama-block/)
+[![Stable Version](https://img.shields.io/badge/Version-1.2.2-blue.svg?style=flat-square)](https://wordpress.org/plugins/panorama-block/)
 
 **Panorama Block** is a lightweight, responsive, and easy-to-use Gutenberg block plugin for WordPress. It allows you to display panoramic 360-degree images and videos seamlessly on your web pages, creating interactive stories and memories for your website visitors.
 
@@ -16,11 +16,12 @@
 ### 🌐 Free Version Demos (Panorama Block)
 * **[Live Image Demo (Free Version)](https://bblockswp.com/demo/panorama-image-360/)**
 * **[Live Video Demo (Free Version)](https://bblockswp.com/demo/panorama-video/)**
-* **[Advanced Panorama Demos (Pro Version)](https://bplugins.com/products/panorama/#demos)**
+* **[Advanced Panorama Demos (Panorama Viewer)](https://bplugins.com/products/panorama/#demos)**
 
-### ⚡ Pro Version (Panorama Viewer Pro)
-*Panorama Viewer Pro contains all free features of Panorama Block plus virtual tours, hotspots, markers, Google Street View, and WooCommerce support.*
-* **[Get Panorama Viewer Pro (Pricing)](https://bplugins.com/products/panorama/pricing/)**
+### ⚡ Need more? Panorama Viewer
+*Panorama Viewer is our full panorama plugin: 3D images, virtual tours with several scenes and hotspots, Google Street View and Product Spot hotspots for WooCommerce. It has a free version and a Pro version.*
+* **[Panorama Viewer (free) on WordPress.org](https://wordpress.org/plugins/panorama/)**
+* **[Panorama Viewer Pro (Pricing)](https://bplugins.com/products/panorama/pricing/)**
 
 ---
 
@@ -51,12 +52,12 @@ The plugin registers a modern Gutenberg block:
 ## 🛠 Technical Stack & Libraries
 
 - **Frontend JS/React:** React drives the Gutenberg block configuration panels and settings dashboard.
-- **3D Render Engine:** Three.js is utilized in the backend to project images/videos onto spherical textures.
+- **3D Render Engine:** Panolens.js 0.12.0 and three.js r117 (both in `/assets/js`, not minified) project images and videos onto spherical textures.
 - **Build System:** Gulp handles release packaging and ZIP compilation, while Webpack via `@wordpress/scripts` handles transpilation.
 - **bpl-tools (Shared Utility):** A shared utility library providing admin dashboard components and common Gutenberg editor controls.
   - **Source/GitHub:** [bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
   - **License:** GPL-2.0-or-later
-  - **External Services:** The library connects to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See [External Requests details](https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made).
+  - **External Services:** None are used by this plugin: the dashboard pages are bundled and demos are plain links that open only when clicked.
 
 ---
 
@@ -68,7 +69,7 @@ The plugin registers a modern Gutenberg block:
   - **`/Components`**: Gutenberg block edit/save templates and settings panels.
   - **`/bplugins-admin`**: React components and layouts for the backend plugin settings page.
   - **`/utils`**: Common helper functions and icon definitions.
-- **`/assets`**: Bundled third-party libraries (e.g. Three.js).
+- **`/assets`**: Bundled third-party libraries (Panolens.js and three.js).
 - **`/build`**: Compiled and bundled files (automatically generated via Webpack).
 - **`plugin.php`**: The main executable and plugin bootstrapper.
 - **`uninstall.php`**: Database cleaning script executed on plugin deletion.
@@ -83,14 +84,12 @@ The plugin registers a modern Gutenberg block:
    ```bash
    npm start
    ```
-3. Compile minified assets for release:
+3. Build the assets and the release ZIP (`zip/panorama-block.zip`):
    ```bash
    npm run build
    ```
-4. Package plugin into a clean distribution ZIP file:
-   ```bash
-   npm run make-zip
-   ```
+
+The shared library [bpl-tools](https://github.com/bPlugins/bpl-tools) (tag `v2.3.0`) must sit next to this plugin: `wp-content/plugins/bpl-tools`.
 
 ---
 *Developed with ❤️ by [bPlugins](https://bplugins.com)*

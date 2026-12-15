@@ -6,7 +6,12 @@ document.addEventListener("DOMContentLoaded", () => {
 	const panoramaEls = document.querySelectorAll(".wp-block-bpgb-panorama");
 
 	panoramaEls.forEach((panoramaEl) => {
-		const attributes = JSON.parse(panoramaEl.dataset.attributes);
+		let attributes;
+		try {
+			attributes = JSON.parse(panoramaEl.dataset.attributes);
+		} catch (e) {
+			return;
+		}
 		const id = panoramaEl.id;
 
 		createRoot(panoramaEl).render(
