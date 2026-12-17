@@ -77,7 +77,7 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogs: [
 		{
 			type: 'fix',
-			version: '1.2.2 - 15 December, 2026',
+			version: '1.2.2 - 17 December, 2026',
 			list: [
 				'<strong>Security:</strong> Width, height and alignment values are checked before they are used in CSS.',
 				'<strong>Privacy:</strong> The dashboard images are bundled, and the dashboard loads no Google Fonts. Demos open only when clicked.',

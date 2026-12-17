@@ -113,7 +113,7 @@ Please report security bugs found in the source code of the Panorama Block plugi
 
 == Changelog ==
 
-= 1.2.2 - 15 December, 2026 =
+= 1.2.2 - 17 December, 2026 =
 * **Security:** Width, height and alignment values are checked before they are used in CSS.
 * **Privacy:** The dashboard images are bundled and the dashboard loads no Google Fonts. Demos open only when clicked.
 * **Fix:** The viewer scripts load only on pages with a Panorama block, and each viewer is removed when its block is. Panolens.js is included as readable source, without its PanoMoments code.
