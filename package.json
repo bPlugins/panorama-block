@@ -9,7 +9,7 @@
 		"lint:js": "wp-scripts lint-js",
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
-		"i18n": "node scripts/i18n.js --pot=languages/panorama-block.pot --po=languages/panorama-block-en_US.po",
+		"i18n": "node scripts/i18n.js --pot=languages/panorama-block.pot",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"build": "wp-scripts build --webpack-copy-php && (npm run i18n || node -e \"console.log('i18n failed')\") && gulp bundle && gulp zip && node -e \"const fs = require('fs'); const rm = () => { try { fs.rmSync('bundled', { recursive: true, force: true }); } catch (e) { if (e.code === 'EPERM') { setTimeout(rm, 100); } else { throw e; } } }; rm();\""
 	},

@@ -1,0 +1,48 @@
+{
+ "files": [
+  "FILE: zip/panorama-block.zip",
+  "FILE: .eslintrc.js",
+  "FILE: .gitattributes",
+  "FILE: .gitignore",
+  "FILE: .github"
+ ],
+ "rows": [
+  [
+   "0",
+   "0",
+   "ERROR",
+   "compressed_files",
+   "Compressed files are not permitted."
+  ],
+  [
+   "0",
+   "0",
+   "ERROR",
+   "hidden_files",
+   "Hidden files are not permitted."
+  ],
+  [
+   "0",
+   "0",
+   "ERROR",
+   "hidden_files",
+   "Hidden files are not permitted."
+  ],
+  [
+   "0",
+   "0",
+   "WARNING",
+   "hidden_files",
+   "Hidden files are not permitted."
+  ],
+  [
+   "0",
+   "0",
+   "WARNING",
+   "github_directory",
+   "GitHub workflow directory \".github\" detected. This directory should not be included in production plugins."
+  ]
+ ],
+ "text": "Checks complete. 3 errors and 2 warnings found.\n\nFILE: zip/panorama-block.zip\nLine\tColumn\tType\tCode\tMessage\n0\t0\tERROR\tcompressed_files\tCompressed files are not permitted.\n\n\nFILE: .eslintrc.js\nLine\tColumn\tType\tCode\tMessage\n0\t0\tERROR\thidden_files\tHidden files are not permitted.\n\n\nFILE: .gitattributes\nLine\tColumn\tType\tCode\tMessage\n0\t0\tERROR\thidden_files\tHidden files are not permitted.\n\n\nFILE: .gitignore\nLine\tColumn\tType\tCode\tMessage\n0\t0\tWARNING\thidden_files\tHidden files are not permitted.\n\n\nFILE: .github\nLine\tColumn\tType\tCode\tMessage\n0\t0\tWARNING\tgithub_directory\tGitHub workflow directory \".github\" detected. This directory should not be included in production plugins.\n\n",
+ "body": "Help\nPlugin Check\nCheck the Plugin\n\nSelect a plugin to check it for best practices in several categories and security issues. For more information about the checks, use the Help tab at the top of this page.\n\nSelect Plugin\nAudio Player Block – Advanced Block for Embedding Audio Files\nElementor\nHTML5 Audio Player - Podcast & MP3 Player\nHTML5 Video Player – embed fast, responsive videos with ease\nPanorama Block – Display 360-Degree Panoramic Views\nPanorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player\nPlugin Guard\nStreamCast – bring live radio to your site with a sleek player\nVideo Player for YouTube – Embed Videos Your Visitors Will Love to Watch\nWooCommerce\n  \nCategories\nGeneral\n General\n\n\nPlugin Repo\n Plugin Repo\n\n\nSecurity\n Security\n\n\nPerformance\n Performance\n\n\nAccessibility\n Accessibility\nTypes\nError\n Error\n\n\nWarning\n Warning\nAI Settings\n\n Enable AI Analysis\n\nCustom Exclusions\n\n Use .pcpignore custom exclusions\n\nExport CSV\nExport JSON\nExport CTRF\nExport Markdown\n\nChecks complete. 3 errors and 2 warnings found.\n\nFILE: zip/panorama-block.zip\nLine\tColumn\tType\tCode\tMessage\n0\t0\tERROR\tcompressed_files\tCompressed files are not permitted.\n\n\nFILE: .eslintrc.js\nLine\tColumn\tType\tCode\tMessage\n0\t0\tERROR\thidden_files\tHidden files are not permitted.\n\n\nFILE: .gitattributes\nLine\tColumn\tType\tCode\tMessage\n0\t0\tERROR\thidden_files\tHidden files are not permitted.\n\n\nFILE: .gitignore\nLine\tColumn\tType\tCode\tMessage\n0\t0\tWARNING\thidden_files\tHidden files are not permitted.\n\n\nFILE: .github\nLine\tColumn\tType\tCode\tMessage\n0\t0\tWARNING\tgithub_directory\tGitHub workflow directory \".github\" detected. This directory should not be included in production plugins.\n\n"
+}

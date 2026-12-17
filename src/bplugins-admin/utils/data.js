@@ -1,7 +1,6 @@
 import { gutenbergTabIcon } from "./icons";
-// The logo and banner are bundled, so the dashboard loads no images from other servers.
+// The logo and the welcome image are bundled, so the dashboard loads no images from other servers.
 import logoImg from '../images/icon-128x128.png';
-import bannerImg from '../images/banner-772x250.jpg';
 import productImg from '../images/panorama.png';
 
 const slug = 'panorama-block';
@@ -21,7 +20,6 @@ export const dashboardInfo = (info) => {
 		displayOurPlugins: true,
 		media: {
 			logo: logoImg,
-			banner: bannerImg,
 			thumbnail: productImg,
 		},
 		pages: {
@@ -85,7 +83,8 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Privacy:</strong> The dashboard images are bundled, and the dashboard loads no Google Fonts. Demos open only when clicked.',
 				'<strong>Fix:</strong> The viewer scripts load only on pages with a Panorama block, and each viewer is removed when its block is. The Panolens.js library is included as readable source, without its PanoMoments code.',
 				'<strong>Fix:</strong> Text of the block settings can be translated.',
-				'<strong>Update:</strong> React Router 7.18.7 and Immer 11.2.14.'
+				'<strong>Fix:</strong> The welcome page opens only after a manual activation on a single site, not after a network or WP-CLI activation.',
+				'<strong>Update:</strong> React Router 7.18.8 and Immer 11.2.15.'
 			]
 		},
 		{
@@ -131,7 +130,6 @@ export const welcomeInfo = (adminUrl) => ({
 		'Virtual tours with as many scenes and hotspots as you need',
 		'Google Street View and 3D images',
 		'Cubemap and cylindrical panorama photos',
-		'Gyroscope navigation on phones and tablets',
 		'A custom starting view: pitch, yaw and zoom',
 		'Product Spot hotspots on WooCommerce product pages',
 		'A 360 analytics dashboard with 7, 30 and 90 day views',

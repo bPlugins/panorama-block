@@ -12,7 +12,7 @@ import { checkIcon } from '../../../../bpl-tools/Admin/utils/icons';
 // A plain box about Panorama Viewer, the full panorama plugin from bPlugins. The link opens in a new tab.
 const MoreAds = ({ pages, moreFeatures }) => <div className='bPlDashboardWelcomeProAds bPlDashboardCard'>
 	<div className='content'>
-		<h3>{__('Need more than one viewer?', 'panorama-block')}</h3>
+		<h3>{__('Need virtual tours, Street View or WooCommerce?', 'panorama-block')}</h3>
 
 		{moreFeatures?.length > 0 && <ul>
 			{moreFeatures.map((f, i) => <li key={i}>

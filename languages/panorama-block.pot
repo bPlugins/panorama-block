@@ -1,5 +1,5 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Panorama Block – Display 360-Degree Panoramic Views 1.2.2\n"
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T09:53:24+00:00\n"
+"POT-Creation-Date: 2026-12-17T01:50:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama-block\n"
@@ -34,28 +34,28 @@ msgstr ""
 msgid "http://bplugins.com"
 msgstr ""
 
-#: plugin.php:44
 #: plugin.php:45
+#: plugin.php:46
 msgid "Panorama Block"
 msgstr ""
 
-#: plugin.php:80
+#: plugin.php:101
 msgid "Invalid security token."
 msgstr ""
 
-#: plugin.php:85
+#: plugin.php:106
 msgid "You do not have permission to manage options."
 msgstr ""
 
-#: plugin.php:97
+#: plugin.php:118
 msgid "Data will be deleted on uninstall."
 msgstr ""
 
-#: plugin.php:98
+#: plugin.php:119
 msgid "Data will be preserved on uninstall."
 msgstr ""
 
-#: plugin.php:103
+#: plugin.php:124
 msgid "Help & Demos"
 msgstr ""
 
@@ -388,7 +388,7 @@ msgid "Leave a Review"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Need more than one viewer?"
+msgid "Need virtual tours, Street View or WooCommerce?"
 msgstr ""
 
 #: build/admin-dashboard.js:1

@@ -6,7 +6,7 @@ const Settings = ({ deleteDataOnUninstall, uninstallNonce }) => {
 	const [enabled, setEnabled] = useState(deleteDataOnUninstall);
 	const [notice, setNotice] = useState('');
 
-	const { data, saveData, isLoading, error } = useWPAjax('pnbSaveUninstallOption', { nonce: uninstallNonce }, false);
+	const { data, saveData, isLoading, error } = useWPAjax('bpgbSaveUninstallOption', { nonce: uninstallNonce }, false);
 
 	useEffect(() => {
 		if (data) {

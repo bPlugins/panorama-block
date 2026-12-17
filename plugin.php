@@ -7,8 +7,8 @@
  * Requires PHP: 7.1
  * Author: bPlugins
  * Author URI: http://bplugins.com
- * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: panorama-block
  */
 
@@ -25,8 +25,9 @@ class BPGBBlock{
 		add_action( 'init', [$this, 'onInit'] );
 		add_action( 'admin_menu', [$this, 'adminMenu'] );
 		add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
+		add_action( 'admin_init', [$this, 'upgradeOptions'] );
 		add_action( 'admin_init', [$this, 'handleActivationRedirect'] );
-		add_action( 'wp_ajax_pnbSaveUninstallOption', [$this, 'saveUninstallOption'] );
+		add_action( 'wp_ajax_bpgbSaveUninstallOption', [$this, 'saveUninstallOption'] );
 		add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), [$this, 'actionLinks'] );
 	}
 
@@ -53,12 +54,12 @@ class BPGBBlock{
 	function renderDashboardPage(){
 		?>
 			<div
-				id='pnbCurrentBplDashboard'
+				id='bpgbCurrentBplDashboard'
 				data-info='<?php echo esc_attr( wp_json_encode( [
 					'version' => BPGB_VERSION,
 					'adminUrl' => admin_url(),
-					'deleteDataOnUninstall' => (bool) get_option( 'pnb_delete_data_on_uninstall', false ),
-					'uninstallNonce'        => wp_create_nonce( 'pnb_uninstall_nonce' ),
+					'deleteDataOnUninstall' => $this->deleteDataOnUninstall(),
+					'uninstallNonce'        => wp_create_nonce( 'bpgb_uninstall_nonce' ),
 				] ) ); ?>'
 			></div>
 		<?php
@@ -73,10 +74,30 @@ class BPGBBlock{
 		}
 	}
 
+	// The setting was stored as pnb_delete_data_on_uninstall before 1.2.2. The new name is used first; the old value is the fallback.
+	function deleteDataOnUninstall(){
+		$value = get_option( 'bpgb_delete_data_on_uninstall', null );
+		if ( null === $value ) {
+			$value = get_option( 'pnb_delete_data_on_uninstall', false );
+		}
+		return (bool) $value;
+	}
+
+	// Copies the old option value to the new name once. The old option is kept.
+	function upgradeOptions(){
+		if ( get_option( 'bpgb_db_version' ) === BPGB_VERSION ) {
+			return;
+		}
+		if ( null === get_option( 'bpgb_delete_data_on_uninstall', null ) && false !== get_option( 'pnb_delete_data_on_uninstall', false ) ) {
+			add_option( 'bpgb_delete_data_on_uninstall', (bool) get_option( 'pnb_delete_data_on_uninstall', false ) );
+		}
+		update_option( 'bpgb_db_version', BPGB_VERSION );
+	}
+
 	function saveUninstallOption() {
 		// Check nonce.
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
-		if ( ! wp_verify_nonce( $nonce, 'pnb_uninstall_nonce' ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'bpgb_uninstall_nonce' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid security token.', 'panorama-block' ) ) );
 		}
 
@@ -89,7 +110,7 @@ class BPGBBlock{
 		$enabled = isset( $_POST['enabled'] ) && filter_var( wp_unslash( $_POST['enabled'] ), FILTER_VALIDATE_BOOLEAN );
 
 		// Update option.
-		update_option( 'pnb_delete_data_on_uninstall', $enabled );
+		update_option( 'bpgb_delete_data_on_uninstall', $enabled );
 
 		wp_send_json_success( array(
 			'enabled' => $enabled,
@@ -106,15 +127,20 @@ class BPGBBlock{
 	}
 
 	function handleActivationRedirect() {
-		if ( get_option( 'pnb_do_activation_redirect', false ) ) {
+		// pnb_do_activation_redirect is the flag name used before 1.2.2.
+		if ( get_option( 'bpgb_do_activation_redirect', false ) || get_option( 'pnb_do_activation_redirect', false ) ) {
+			delete_option( 'bpgb_do_activation_redirect' );
 			delete_option( 'pnb_do_activation_redirect' );
 
-			// Prevent redirect on bulk activation, ajax, cron, or REST API request
+			// Prevent redirect on bulk or network activation, WP-CLI, ajax, cron, or REST API request, and for users who cannot open the dashboard
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			if ( isset( $_GET['activate-multi'] ) || 
-				 ( defined( 'DOING_AJAX' ) && DOING_AJAX ) || 
-				 ( defined( 'DOING_CRON' ) && DOING_CRON ) || 
-				 ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			if ( isset( $_GET['activate-multi'] ) ||
+				 is_network_admin() ||
+				 ( defined( 'WP_CLI' ) && WP_CLI ) ||
+				 ( defined( 'DOING_AJAX' ) && DOING_AJAX ) ||
+				 ( defined( 'DOING_CRON' ) && DOING_CRON ) ||
+				 ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ||
+				 ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
 
@@ -126,7 +152,11 @@ class BPGBBlock{
 new BPGBBlock;
 
 // Register activation redirect
-register_activation_hook( __FILE__, 'pnb_plugin_activate' );
-function pnb_plugin_activate() {
-    add_option( 'pnb_do_activation_redirect', true );
+register_activation_hook( __FILE__, 'bpgb_plugin_activate' );
+function bpgb_plugin_activate( $network_wide = false ) {
+	// No welcome redirect after a network-wide or WP-CLI activation.
+	if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return;
+	}
+	add_option( 'bpgb_do_activation_redirect', true );
 }

@@ -30,7 +30,7 @@ Panorama Viewer is our full panorama plugin. It also shows 3D images, virtual to
 - **Image & Video Support**: Supports panoramic images (PNG, JPEG) and video formats (MP4, WebM).
 - **Auto-Rotation**: Keeps visitors engaged by panning views automatically.
 - **Speed Control**: Set custom rotation speed dynamically inside the editor.
-- **Toggle Viewer Controls**: Show or hide user controls for manual panning, zooming, and dragging.
+- **Toggle Viewer Controls**: Show or hide the viewer control bar.
 - **Autoplay, Mute, & Loop**: Custom playback settings for 360-degree video block configurations.
 - **Uninstall Data Clean-up**: Safe option to delete settings from the database upon deletion.
 
@@ -118,7 +118,8 @@ Please report security bugs found in the source code of the Panorama Block plugi
 * **Privacy:** The dashboard images are bundled and the dashboard loads no Google Fonts. Demos open only when clicked.
 * **Fix:** The viewer scripts load only on pages with a Panorama block, and each viewer is removed when its block is. Panolens.js is included as readable source, without its PanoMoments code.
 * **Fix:** The text of the block settings can be translated.
-* **Update:** React Router 7.18.7 and Immer 11.2.14.
+* **Fix:** The welcome page opens only after a manual activation on a single site, not after a network or WP-CLI activation.
+* **Update:** React Router 7.18.8 and Immer 11.2.15.
 
 = 1.2.1 - 8 July, 2026 =
 * **Improved:** Updated readme documentation with Live Demo and Premium upgrade links.

@@ -11,7 +11,7 @@ const Edit = (props) => {
 	const { panoType, panoImage, panoVideo, alignment } = attributes;
 
 	useEffect(() => {
-		clientId && setAttributes({ cId: clientId });
+		clientId && ! attributes.cId && setAttributes({ cId: clientId });
 	}, [clientId]);
 
 	const blockProps = useBlockProps({
