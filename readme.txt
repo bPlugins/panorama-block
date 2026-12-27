@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, panorama, panoramic, 360 degree, image video viewer
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -36,18 +36,18 @@ Panorama Viewer is our full panorama plugin. It also shows 3D images, virtual to
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/panorama-block (release tag `v1.2.2`: https://github.com/bPlugins/panorama-block/releases/tag/v1.2.2). You can report bugs and contribute there too.
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/panorama-block (release tag `v1.2.3`: https://github.com/bPlugins/panorama-block/releases/tag/v1.2.3). You can report bugs and contribute there too.
 
 How to build it:
 
 1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0) for its editor controls and admin dashboard. Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/panorama-block`).
 2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/` and makes the zip.
 
-The viewer libraries in `assets/js` are not minified, see "Third-Party Libraries".
+The viewer libraries listed in "Third-Party Libraries" are installed by `npm ci` from the npm registry and compiled into `build/`.
 
 == External Services ==
 
-This plugin does not call any service of ours. It loads nothing from other servers: the panorama image or video is loaded from the address you enter in the block, and no fonts or images come from other sites. The bundled Panolens.js also contains a Google Street View panorama type; this plugin never uses it, so nothing is requested from Google.
+This plugin does not call any service of ours. It loads nothing from other servers: the panorama image or video is loaded from the address you enter in the block, and no fonts or images come from other sites.
 
 = Live demos on the dashboard page =
 The Demos tab of the admin-only dashboard links to live demos on bblockswp.com. Nothing is loaded from the demo site inside WordPress; a demo opens in a new tab only when you click its link, and the demo site then receives your IP address and browser details. bblockswp.com is run by bPlugins.
@@ -57,8 +57,8 @@ The "Our Plugins" screen of the dashboard is bundled with the plugin; it makes n
 
 == Third-Party Libraries ==
 
-* **Panolens.js 0.12.0 (r12)** — the 360° viewer. Source: https://github.com/pchen66/panolens.js. License: MIT. `assets/js/panolens.js` is not minified: it is `js/panolens/panolens.js` of the Panolens website build (gh-pages branch, commit ae0cff6, 30 June 2020: https://github.com/pchen66/panolens.js/blob/ae0cff6c8abdf59657f542e1142599dd27b2a4f7/js/panolens/panolens.js), the build made for three.js r117. It includes Tween.js 18.5.0 (MIT). Panolens is no longer developed. bPlugins changes, marked "bPlugins change" in the file: the PanoMoments panorama types and their obfuscated loader, which called panomoments.com, are removed (this plugin does not use them); a viewer that is removed while its image is still loading does not throw an error; and a touchend event without touches is ignored.
-* **three.js r117** — WebGL rendering used by Panolens.js. Source: https://github.com/mrdoob/three.js. License: MIT. The official `build/three.min.js` of three.js 0.117.1, unchanged. The Panolens.js build above is made for r117, and newer three.js versions removed features it uses.
+* **Photo Sphere Viewer 5.15.1**, with its autorotate, video and equirectangular video packages (MIT, https://github.com/mistic100/Photo-Sphere-Viewer): the 360° viewer. Compiled, unchanged, into `build/photo-sphere-viewer.js`. `src/vendor/photo-sphere-viewer.js` adds a small adapter that shows pictures of any ratio around the whole sphere.
+* **three.js r185** (MIT, https://github.com/mrdoob/three.js): WebGL rendering used by Photo Sphere Viewer. Compiled into the same file.
 * **React Router 7** (MIT, https://github.com/remix-run/react-router): the admin dashboard tabs. Compiled into `build/`.
 * **Immer 11** (MIT, https://github.com/immerjs/immer): editor settings updates. Compiled into `build/`.
 
@@ -112,6 +112,12 @@ Please report security bugs found in the source code of the Panorama Block plugi
 4. Output
 
 == Changelog ==
+
+= 1.2.3 - 27 December, 2026 =
+* **Update:** The viewer now uses Photo Sphere Viewer 5.15.1 instead of Panolens.js, which is no longer developed. Saved panoramas keep their start view, rotation and size.
+* **Security:** Only the settings the viewer needs are printed on the page.
+* **Tweak:** The "Hide Control" setting is now named "Show Controls", which is what it does.
+* **Improvement:** The dashboard text can be translated. React Router 7.18.8 and Immer 11.2.26.
 
 = 1.2.2 - 17 December, 2026 =
 * **Security:** Width, height and alignment values are checked before they are used in CSS.

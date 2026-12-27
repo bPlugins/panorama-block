@@ -10,9 +10,9 @@ const PanoramaRenderer = ({ attributes, id, isBackend = false, isSelected = fals
 
 	// Removes the current viewer, so its WebGL context and listeners do not pile up.
 	const disposeViewer = () => {
-		if (viewerRef.current?.dispose) {
+		if (viewerRef.current?.destroy) {
 			try {
-				viewerRef.current.dispose();
+				viewerRef.current.destroy();
 			} catch (e) {
 				// The viewer is gone anyway.
 			}

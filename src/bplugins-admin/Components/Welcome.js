@@ -7,7 +7,7 @@ import GettingStarted from '../../../../bpl-tools/Admin/Welcome/GettingStarted';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
 import Info from '../../../../bpl-tools/Admin/Welcome/Info';
 import Button from '../../../../bpl-tools/Components/Button/Button';
-import { checkIcon } from '../../../../bpl-tools/Admin/utils/icons';
+import { checkIcon } from '../utils/icons';
 
 // A plain box about Panorama Viewer, the full panorama plugin from bPlugins. The link opens in a new tab.
 const MoreAds = ({ pages, moreFeatures }) => <div className='bPlDashboardWelcomeProAds bPlDashboardCard'>
@@ -31,9 +31,7 @@ const Welcome = (props) => {
 
 	return <div className='bPlDashboardWelcome'>
 		<div className={`heroRow ${hasTabs ? '' : 'singleCol'}`}>
-			<Overview {...props} upgradeLink={<a className='ghostBtn' href={pages?.landing} target='_blank' rel='noopener noreferrer'>
-				{__('Get Panorama Viewer', 'panorama-block')}
-			</a>} />
+			<Overview {...props} />
 
 			{hasTabs && <GettingStarted {...gettingStarted} pages={pages} />}
 		</div>

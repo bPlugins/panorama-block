@@ -1,5 +1,7 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
+const path = require('path');
+const DropUnusedSharedCss = require('./bin/drop-unused-shared-css.js');
 
 const plugins = defaultConfig.plugins.filter((p) => !(p.constructor && p.constructor.name === 'RtlCssPlugin'));
 
@@ -23,10 +25,10 @@ class StripRemoteFontImports {
 }
 
 // The bpl-tools editor styles bundled into the block use generic names (spacing helpers such as .mt10 and .gap5)
-// and a few rules for WordPress's own editor. In this plugin's copy they are limited to the block settings
-// sidebar, popovers and dialogs, and the editor rules to Panorama blocks. bpl-tools itself is not changed.
+// and a few rules for WordPress's own editor. In this plugin's copy they are limited to this block's own settings
+// panel, the editor rules to Panorama blocks, and the unused sale label is left out. bpl-tools itself is not changed.
 const BLOCK_TYPE = '[data-type="bpgb/panorama"]';
-const EDITOR_PANELS = '.block-editor-block-inspector,.components-popover,.components-modal__frame,.bPlPanelBody,.bPlDropdownPopover';
+const EDITOR_PANELS = '.bPlPanelBody';
 const scopeSharedSelector = (selector) => {
 	const s = selector.trim();
 	if (/^\.(gap|m[tblr])\d+$/.test(s) || s === '.components-button.has-icon .dashicon') {
@@ -47,7 +49,7 @@ class ScopeSharedEditorCss {
 			compilation.hooks.processAssets.tap({ name: 'ScopeSharedEditorCss', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, (assets) => {
 				Object.keys(assets).filter((name) => name === 'index.css').forEach((name) => {
 					const css = assets[name].source().toString();
-					const scoped = css.replace(/(^|[{};])([^{};@]+)\{/g, (match, before, selectors) => before + selectors.split(',').map(scopeSharedSelector).join(',') + '{');
+					const scoped = css.replace(/[^{};]*\.onSale[^{};]*\{[^{}]*\}/g, '').replace(/(^|[{};])([^{};@]+)\{/g, (match, before, selectors) => before + selectors.split(',').map(scopeSharedSelector).join(',') + '{');
 					if (scoped !== css) {
 						compilation.updateAsset(name, new sources.RawSource(scoped));
 					}
@@ -57,17 +59,38 @@ class ScopeSharedEditorCss {
 	}
 }
 
+// Imports in the bpl-tools files are taken from this plugin's node_modules, so the build holds the library versions
+// of package.json and not other copies that a developer may have installed inside bpl-tools.
+const sharedResolve = {
+	...defaultConfig.resolve,
+	modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
+};
+
 module.exports = {
 	...defaultConfig,
+	resolve: sharedResolve,
+	module: {
+		...defaultConfig.module,
+		rules: [
+			{
+				test: /bpl-tools[\\/]Admin[\\/]utils[\\/]icons\.js$/,
+				enforce: 'pre',
+				use: [require.resolve('./bin/free-icons-loader.js')],
+			},
+			...defaultConfig.module.rules,
+		],
+	},
 	entry: {
 		...defaultConfig.entry(),
+		'photo-sphere-viewer': './src/vendor/photo-sphere-viewer.js',
 		'admin-dashboard': './src/bplugins-admin/dashboard.js'
 	},
 	plugins: [
 		...plugins,
 		new ESLintPlugin(),
 		new StripRemoteFontImports(),
-		new ScopeSharedEditorCss()
+		new ScopeSharedEditorCss(),
+		new DropUnusedSharedCss({ 'index.css': 'index.js', 'admin-dashboard.css': 'admin-dashboard.js' })
 	],
 
 	optimization: {}

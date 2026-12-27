@@ -2,11 +2,11 @@
 /**
  * Plugin Name: Panorama Block – Display 360-Degree Panoramic Views
  * Description: Show your story or Memories on the web.
- * Version: 1.2.2
+ * Version: 1.2.3
  * Requires at least: 6.5
  * Requires PHP: 7.1
  * Author: bPlugins
- * Author URI: http://bplugins.com
+ * Author URI: https://bplugins.com
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: panorama-block
@@ -16,7 +16,7 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 // Constant
-define( 'BPGB_VERSION', '1.2.2' );
+define( 'BPGB_VERSION', '1.2.3' );
 define( 'BPGB_DIR_URL', plugin_dir_url( __FILE__ ) );
 
 
@@ -32,9 +32,11 @@ class BPGBBlock{
 	}
 
     function onInit(){
-		// The viewer libraries are loaded only where a Panorama block is (block.json lists the handle for the editor and the front end).
-		wp_register_script( 'bpgb-three', BPGB_DIR_URL . 'assets/js/three.min.js', [], '0.117.1', true );
-		wp_register_script( 'bpgb-panolens', BPGB_DIR_URL . 'assets/js/panolens.js', [ 'bpgb-three' ], '0.12.0', true );
+		// Photo Sphere Viewer with three.js (built from src/vendor/photo-sphere-viewer.js). It is loaded only where a Panorama
+		// block is: block.json lists the handle for the editor and the front end.
+		$viewer = include plugin_dir_path( __FILE__ ) . 'build/photo-sphere-viewer.asset.php';
+		wp_register_script( 'bpgb-photo-sphere-viewer', BPGB_DIR_URL . 'build/photo-sphere-viewer.js', $viewer['dependencies'], $viewer['version'], true );
+		wp_register_style( 'bpgb-photo-sphere-viewer', BPGB_DIR_URL . 'build/photo-sphere-viewer.css', [], $viewer['version'] );
 		if ( ! class_exists( 'WP_Block_Type_Registry' ) || ! \WP_Block_Type_Registry::get_instance()->is_registered( 'bpgb/panorama' ) ) {
 			register_block_type(__DIR__ . '/build');
 		}
@@ -60,7 +62,7 @@ class BPGBBlock{
 					'adminUrl' => admin_url(),
 					'deleteDataOnUninstall' => $this->deleteDataOnUninstall(),
 					'uninstallNonce'        => wp_create_nonce( 'bpgb_uninstall_nonce' ),
-				] ) ); ?>'
+				], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP ) ); ?>'
 			></div>
 		<?php
 	}
@@ -68,9 +70,9 @@ class BPGBBlock{
 	function adminEnqueueScripts($screen){
 		if ($screen === "toplevel_page_panorama_block_dashboard") {
 			$asset = include plugin_dir_path( __FILE__ ) . 'build/admin-dashboard.asset.php';
-			wp_enqueue_script( 'bpl-admin-dashboard-js', BPGB_DIR_URL . 'build/admin-dashboard.js', array_merge( $asset['dependencies'], [ 'wp-util' ] ), BPGB_VERSION, true );
-			wp_set_script_translations( 'bpl-admin-dashboard-js', 'panorama-block', plugin_dir_path( __FILE__ ) . 'languages' );
-			wp_enqueue_style( 'bpl-admin-dashboard-css', BPGB_DIR_URL . 'build/admin-dashboard.css', [], BPGB_VERSION );
+			wp_enqueue_script( 'bpgb-admin-dashboard-js', BPGB_DIR_URL . 'build/admin-dashboard.js', array_merge( $asset['dependencies'], [ 'wp-util', 'wp-core-data' ] ), BPGB_VERSION, true );
+			wp_set_script_translations( 'bpgb-admin-dashboard-js', 'panorama-block', plugin_dir_path( __FILE__ ) . 'languages' );
+			wp_enqueue_style( 'bpgb-admin-dashboard-css', BPGB_DIR_URL . 'build/admin-dashboard.css', [], BPGB_VERSION );
 		}
 	}
 
@@ -154,8 +156,8 @@ new BPGBBlock;
 // Register activation redirect
 register_activation_hook( __FILE__, 'bpgb_plugin_activate' );
 function bpgb_plugin_activate( $network_wide = false ) {
-	// No welcome redirect after a network-wide or WP-CLI activation.
-	if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+	// No welcome redirect after a network-wide, WP-CLI, REST API or ajax activation.
+	if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || wp_doing_ajax() ) {
 		return;
 	}
 	add_option( 'bpgb_do_activation_redirect', true );

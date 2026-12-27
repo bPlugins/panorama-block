@@ -5,7 +5,7 @@
 [![WordPress Support](https://img.shields.io/badge/WordPress-6.5+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/panorama-block/)
 [![PHP Support](https://img.shields.io/badge/PHP-7.1+-777bb4.svg?style=flat-square&logo=php)](https://wordpress.org/plugins/panorama-block/)
 [![GPLv3 License](https://img.shields.io/badge/License-GPLv3-green.svg?style=flat-square)](https://wordpress.org/plugins/panorama-block/)
-[![Stable Version](https://img.shields.io/badge/Version-1.2.2-blue.svg?style=flat-square)](https://wordpress.org/plugins/panorama-block/)
+[![Stable Version](https://img.shields.io/badge/Version-1.2.3-blue.svg?style=flat-square)](https://wordpress.org/plugins/panorama-block/)
 
 **Panorama Block** is a lightweight, responsive, and easy-to-use Gutenberg block plugin for WordPress. It allows you to display panoramic 360-degree images and videos seamlessly on your web pages, creating interactive stories and memories for your website visitors.
 
@@ -52,7 +52,7 @@ The plugin registers a modern Gutenberg block:
 ## 🛠 Technical Stack & Libraries
 
 - **Frontend JS/React:** React drives the Gutenberg block configuration panels and settings dashboard.
-- **3D Render Engine:** Panolens.js 0.12.0 and three.js r117 (both in `/assets/js`, not minified) project images and videos onto spherical textures.
+- **3D Render Engine:** Photo Sphere Viewer 5.15.1 and three.js 0.185.1 (npm packages, compiled into `/build`) show images and videos on a sphere.
 - **Build System:** Gulp handles release packaging and ZIP compilation, while Webpack via `@wordpress/scripts` handles transpilation.
 - **bpl-tools (Shared Utility):** A shared utility library providing admin dashboard components and common Gutenberg editor controls.
   - **Source/GitHub:** [bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
@@ -69,7 +69,6 @@ The plugin registers a modern Gutenberg block:
   - **`/Components`**: Gutenberg block edit/save templates and settings panels.
   - **`/bplugins-admin`**: React components and layouts for the backend plugin settings page.
   - **`/utils`**: Common helper functions and icon definitions.
-- **`/assets`**: Bundled third-party libraries (Panolens.js and three.js).
 - **`/build`**: Compiled and bundled files (automatically generated via Webpack).
 - **`plugin.php`**: The main executable and plugin bootstrapper.
 - **`uninstall.php`**: Database cleaning script executed on plugin deletion.

@@ -1,18 +1,13 @@
-import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 import Settings from './Settings/Settings';
 import PanoramaRenderer from '../Common/PanoramaRenderer';
-import { MediaPlaceholder } from '../../../../bpl-tools/Components';
+import { MediaPlaceholder } from '../../../../bpl-tools/Components/MediaControl/MediaControl';
 import { updateData } from '../../../../bpl-tools/utils/functions';
 
 const Edit = (props) => {
 	const { attributes, setAttributes, clientId, isSelected } = props;
 	const { panoType, panoImage, panoVideo, alignment } = attributes;
-
-	useEffect(() => {
-		clientId && ! attributes.cId && setAttributes({ cId: clientId });
-	}, [clientId]);
 
 	const blockProps = useBlockProps({
 		id: `bpgbPanorama-${clientId}`,

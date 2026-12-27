@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bpgb/panorama",
 	"title": "Panorama - Gutenberg Block",
-	"version": "1.2.2",
+	"version": "1.2.3",
 	"description": "Panoramic 360 Degree Views.",
 	"category": "widgets",
 	"keywords": [
@@ -19,7 +19,7 @@
 		},
 		"align": {
 			"type": "string",
-			"default": ""
+			"enum": [ "", "left", "center", "right", "wide", "full" ]
 		},
 		"cId": {
 			"type": "string",
@@ -91,19 +91,21 @@
 		"html": false
 	},
 	"example": {
-		"attributes": {
-			"preview": true
-		}
+		"attributes": {}
 	},
 	"editorScript": [
 		"file:./index.js",
-		"bpgb-panolens"
+		"bpgb-photo-sphere-viewer"
 	],
-	"editorStyle": "file:./index.css",
+	"editorStyle": [
+		"file:./index.css",
+		"bpgb-photo-sphere-viewer"
+	],
 	"style": "file:./view.css",
+	"viewStyle": "bpgb-photo-sphere-viewer",
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"bpgb-panolens"
+		"bpgb-photo-sphere-viewer"
 	]
 }

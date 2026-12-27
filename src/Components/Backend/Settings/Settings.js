@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, AlignmentToolbar, BlockControls } from '@wordpress/block-editor';
 import { PanelBody, __experimentalUnitControl as UnitControl, SelectControl, PanelRow, RangeControl, ToggleControl } from '@wordpress/components';
-import { Label, InlineDetailMediaUpload } from "../../../../../bpl-tools/Components";
+import Label from '../../../../../bpl-tools/Components/Label/Label';
+import { InlineDetailMediaUpload } from '../../../../../bpl-tools/Components/MediaControl/MediaControl';
 import { pxUnit, perUnit } from '../../../../../bpl-tools/utils/options';
 import { panoTypes } from '../../../utils/options';
 
@@ -59,7 +60,7 @@ const Settings = ({ attributes, setAttributes }) => {
 					<ToggleControl className='mt10' label={__('Video Loop', 'panorama-block')} checked={videoLoop} onChange={val => setAttributes({ videoLoop: val })} />
 				</>}
 
-				{((panoType === "image" && panoImage?.url) || (panoType === "video" && panoVideo?.url)) && <ToggleControl className='mt10' label={__('Hide Control', 'panorama-block')} checked={hideControl} onChange={val => setAttributes({ hideControl: val })} />}
+				{((panoType === "image" && panoImage?.url) || (panoType === "video" && panoVideo?.url)) && <ToggleControl className='mt10' label={__('Show Controls', 'panorama-block')} checked={hideControl} onChange={val => setAttributes({ hideControl: val })} />}
 
 			</PanelBody>
 		</InspectorControls>

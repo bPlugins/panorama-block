@@ -1,4 +1,4 @@
-import { sanitizeCSSValue } from '../../../../bpl-tools/utils/common';
+import { sanitizeCSSValue } from '../../utils/sanitize';
 
 const alignments = ['left', 'center', 'right'];
 

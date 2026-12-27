@@ -1,6 +1,6 @@
 {
 	"name": "panorama-block",
-	"version": "1.2.2",
+	"version": "1.2.3",
 	"description": "Show your story or memories on the web.",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",
@@ -16,8 +16,15 @@
 	"author": "Md. Shamim Islam",
 	"license": "GPL-3.0-or-later",
 	"dependencies": {
-		"immer": "^11.2.14",
-		"react-router-dom": "^7.18.7"
+		"@photo-sphere-viewer/autorotate-plugin": "5.15.1",
+		"@photo-sphere-viewer/core": "5.15.1",
+		"@photo-sphere-viewer/equirectangular-video-adapter": "5.15.1",
+		"@photo-sphere-viewer/video-plugin": "5.15.1",
+		"immer": "11.2.26",
+		"react": "18.3.1",
+		"react-dom": "18.3.1",
+		"react-router-dom": "7.18.8",
+		"three": "0.185.1"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^27.9.0",

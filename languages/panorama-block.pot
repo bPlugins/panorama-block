@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Panorama Block – Display 360-Degree Panoramic Views 1.2.2\n"
+"Project-Id-Version: Panorama Block – Display 360-Degree Panoramic Views 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/panorama-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T02:17:20+00:00\n"
+"POT-Creation-Date: 2026-12-27T05:53:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama-block\n"
@@ -31,31 +31,31 @@ msgstr ""
 
 #. Author URI of the plugin
 #: plugin.php
-msgid "http://bplugins.com"
+msgid "https://bplugins.com"
 msgstr ""
 
-#: plugin.php:45
-#: plugin.php:46
+#: plugin.php:47
+#: plugin.php:48
 msgid "Panorama Block"
 msgstr ""
 
-#: plugin.php:101
+#: plugin.php:103
 msgid "Invalid security token."
 msgstr ""
 
-#: plugin.php:106
+#: plugin.php:108
 msgid "You do not have permission to manage options."
 msgstr ""
 
-#: plugin.php:118
+#: plugin.php:120
 msgid "Data will be deleted on uninstall."
 msgstr ""
 
-#: plugin.php:119
+#: plugin.php:121
 msgid "Data will be preserved on uninstall."
 msgstr ""
 
-#: plugin.php:124
+#: plugin.php:126
 msgid "Help & Demos"
 msgstr ""
 
@@ -427,6 +427,194 @@ msgstr ""
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
+#: build/admin-dashboard.js:1
+msgid "Panorama Block - Lightweight 360 Degree Panorama Viewer"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Show your story or memories on the web using a lightweight 360 degree panorama viewer. Embed panoramic views seamlessly into your pages and posts."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Image 360°"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Video 360°"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "360° Image"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "360° Video"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gutenberg Block"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Lightweight Viewer"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Features"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add the Panorama Block"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open the Gutenberg editor on any page or post. Click the <strong>+</strong> icon in the top-left corner or search for <strong>Panorama</strong> block to insert it."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Upload or Select Media"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Choose your panoramic image or video file from your Media Library or upload a new one directly within the block."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Configure & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Customize viewer settings such as autoplay, height, width, rotation speed, and controls in the block settings sidebar. Save and publish your post/page."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Update:</strong> The viewer now uses Photo Sphere Viewer 5.15.1 instead of Panolens.js, which is no longer developed. Saved panoramas keep their start view, rotation and size."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Security:</strong> Only the settings the viewer needs are printed on the page."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Tweak:</strong> The \"Hide Control\" setting is now named \"Show Controls\", which is what it does."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Improvement:</strong> The dashboard text can be translated. React Router 7.18.8 and Immer 11.2.26."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Security:</strong> Width, height and alignment values are checked before they are used in CSS."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Privacy:</strong> The dashboard images are bundled, and the dashboard loads no Google Fonts. Demos open only when clicked."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Fix:</strong> The viewer scripts load only on pages with a Panorama block, and each viewer is removed when its block is. The Panolens.js library is included as readable source, without its PanoMoments code."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Fix:</strong> Text of the block settings can be translated."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Fix:</strong> The welcome page opens only after a manual activation on a single site, not after a network or WP-CLI activation."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "<strong>Update:</strong> React Router 7.18.8 and Immer 11.2.15."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Updated: Updated readme documentation with Live Demo and Premium upgrade links."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added: Added WordPress Playground Integration with blueprint configuration."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added: Modern settings and welcome dashboard panel for administrative overview."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added: Delete plugin configurations option on uninstall and secure cleanup script."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added: Automated release zip packaging configuration."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added: Automatic dashboard redirect on plugin activation."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fixed: Resolved Gutenberg editor crash and registered assets correctly under apiVersion 3."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fixed: Resolved block selection and dragging rotation conflicts in block editor."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fixed: Resolved PHPCS and WordPress VIP code quality checker warnings."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fix: InlineMedia in settings panel."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fix: Autorotate speed issue and customize settings panel."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "7 Gutenberg blocks and 8 Elementor widgets"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Virtual tours with as many scenes and hotspots as you need"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Google Street View and 3D images"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Cubemap and cylindrical panorama photos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "A custom starting view: pitch, yaw and zoom"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Product Spot hotspots on WooCommerce product pages"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "A 360 analytics dashboard with 7, 30 and 90 day views"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Embed code to show a panorama on another website"
+msgstr ""
+
 #: build/index.js:1
 msgid "Enter URL"
 msgstr ""
@@ -766,7 +954,7 @@ msgid "Video Loop"
 msgstr ""
 
 #: build/index.js:1
-msgid "Hide Control"
+msgid "Show Controls"
 msgstr ""
 
 #: build/index.js:1
@@ -783,6 +971,91 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Panorama in right"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Zoom"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Zoom out"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Zoom in"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Move up"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Move down"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Move left"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Move right"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Fullscreen"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Loading…"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Menu"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Close"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Use two fingers to navigate"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Use ctrl + scroll to zoom the image"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "The panorama cannot be loaded"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Your browser does not seem to support WebGL"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Play/Pause"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Volume"
 msgstr ""
 
 #: build/index.js:1
