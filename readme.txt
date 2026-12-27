@@ -1,20 +1,20 @@
-=== Panorama Block - Lightweight 360 degree panorama viewer ===
-Contributors: bplugins, abuhayat, charlescormier, shamim10
+=== Panorama Block – Display 360-Degree Panoramic Views ===
+Contributors: bplugins, abuhayat, shamim10
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, panorama, panoramic, 360 degree, image video viewer
 Requires at least: 6.5+
-Tested up to: 6.7.2
-Stable tag: 1.1.0
+Tested up to: 6.9.4
+Stable tag: 1.1.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 
-Panorama is a Lightweight 360 degree panorama viewer block for Gutenberg editor.
+Panorama is a Lightweight 360 degree panorama viewer block for Gutenberg editor
 
 == Description ==
 
-Panorama is a 360 degree panorama viewer Gutenberg Block that lets you display your panoramic images/videos on your websites within a few clicks. This Gutenberg block supports a variety of panoramic files such as .png, .jpeg, .mp4 and so on. The plugin is very easy to use and anyone can use the plugin easily without any technical knowledge.
+Panorama is a 360° panorama viewer Gutenberg Block that lets you display your panoramic images/videos on your websites within a few clicks. This Gutenberg block supports a variety of panoramic files such as .png, .jpeg, .mp4 and so on.The plugin is very easy to use and anyone can use the plugin easily without any technical knowledge.
 
 
 = Features =
@@ -22,12 +22,12 @@ Panorama is a 360 degree panorama viewer Gutenberg Block that lets you display y
 
 
 = How to use =
-- First, install the Panorama Block plugin
+- First, install the Panorama Block plugin.
 - Add the Panorama Block from the block category called "Widgets" in the Gutenberg editor.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
-* For installation help click on Installation Tab
+* For installation help click on Installation Tab.
 
 
 = Feedback =
@@ -36,7 +36,7 @@ Panorama is a 360 degree panorama viewer Gutenberg Block that lets you display y
 
 ### ⭐ Check out the Parent Plugin of this plugin-
 
-🔥 **[B Blocks](https://bblockswp.com)** – Best gutenberg blocks collections for WordPress.
+🔥 **[B Blocks](https://bblockswp.com)** – Best gutenberg blocks collections for WordPress
 
 
 ### ⭐ Check out our other WordPress Plugins-
@@ -92,7 +92,11 @@ You can use unlimited times as you want.
 
 = Where can I get support? =
 
-You can post your questions on the [support forum here](https://wordpress.org/plugins/panorama-block)
+You can post your questions on the [support forum here](https://wordpress.org/plugins/panorama-block).
+
+
+= Where do I report security bugs found in this plugin? =
+Please report security bugs found in the source code of the Panorama Block – Lightweight 360 degree panorama viewer plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fc6a6-d574-4ed6-8f73-f7f35f6b8bd3). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 
 == Screenshots ==
@@ -105,6 +109,9 @@ You can post your questions on the [support forum here](https://wordpress.org/pl
 
 
 == Changelog ==
+
+= 1.1.1 - 6 May 25 =
+* Fix Inline Media in settings panel.
 
 = 1.1.0 - 16 April 25 =
 * Fix Autorotate speed issue and customize settings panel.
